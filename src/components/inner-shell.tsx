@@ -17,7 +17,7 @@ const navigation = [
   { href: "/education", title: "Education", icon: GraduationCap },
   { href: "/activity", title: "Activity", icon: Activity },
   { href: "/contact", title: "Contact", icon: Mail },
-  { href: "/game", title: "Game", icon: Gamepad2 },
+  { href: "/games", title: "Play Games", icon: Gamepad2 },
 ];
 
 export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO" }: {children: ReactNode; title: string; description: string; eyebrow?: string}) {

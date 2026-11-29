@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
-import { gameSettings } from "@/data/game";
 
 const WIDTH = 320;
 const HEIGHT = 216;
@@ -300,10 +299,10 @@ export function RocketGame() {
   return (
     <div className="rocket-game">
       <div className="rocket-game-top">
-        <div className="rocket-game-indicator"><span className="rocket-game-pixel" /> 8-BIT ARCADE <span className="rocket-game-separator">/</span> {gameSettings.gameTitle}</div>
+        <div className="rocket-game-indicator"><span className="rocket-game-pixel" /> 8-BIT ARCADE <span className="rocket-game-separator">/</span> ROCKET RUN</div>
         <span className="rocket-game-chip">{phase === "playing" ? "IN FLIGHT" : phase === "paused" ? "PAUSED" : phase === "over" ? "CRASHED" : "READY"}</span>
       </div>
-      <div className="rocket-game-stage">
+      <div className="rocket-game-stage" tabIndex={-1} data-arcade-stage>
         <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} role="img" aria-label="Pixel art rocket game. Guide a small astronaut on a rocket through openings between towers." onPointerDown={(e) => { e.preventDefault(); action(); }} />
       </div>
       <div className="rocket-game-scoreboard" aria-live="polite">

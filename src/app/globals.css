@@ -557,3 +557,51 @@
     background-color: rgba(242,242,242,.1);
   }
 }
+
+/* ---------- Play Games: arcade cards, game modals, Snake & Tetris ---------- */
+.arcade-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-top:6px; }
+.arcade-card { display:flex; flex-direction:column; text-align:left; padding:0; cursor:pointer; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:4px; overflow:hidden; font:inherit; transition:transform .15s, border-color .15s, background-color .15s; }
+.arcade-card:hover, .arcade-card:focus-visible { border-color:var(--text); transform:translateY(-2px); }
+.arcade-card-art { display:block; background:#111a25; border-bottom:1px solid var(--line); }
+.arcade-card-art svg { display:block; width:100%; height:auto; image-rendering:pixelated; }
+.arcade-card-body { display:flex; flex-direction:column; gap:7px; padding:14px; }
+.arcade-card-body strong { font-size:15px; }
+.arcade-card-body > span { color:var(--sub); font-size:13px; line-height:1.55; }
+.arcade-card-body small { color:var(--muted); font:700 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.04em; }
+.arcade-card-play { display:inline-flex !important; align-items:center; gap:6px; margin-top:4px; font-size:12px !important; font-weight:700; color:var(--text) !important; }
+
+.portfolio-modal-window.portfolio-modal-game { width:min(620px,100%); height:auto; max-height:94dvh; }
+.portfolio-modal-game .portfolio-modal-content { overflow-y:auto; }
+.game-modal-body { padding:16px; outline:none; }
+.game-modal-body [data-arcade-stage]:focus { outline:none; }
+.game-modal-body .rocket-game { max-width:none; }
+
+.arcade-game { max-width:560px; margin:0 auto; color:var(--text); }
+.arcade-top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:13px; }
+.arcade-indicator { display:inline-flex; align-items:center; gap:9px; font:700 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.08em; }
+.arcade-stage { border:5px solid #384451; background:#111a25; box-shadow:0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.12); overflow:hidden; line-height:0; }
+.arcade-stage canvas { display:block; touch-action:none; cursor:pointer; image-rendering:pixelated; }
+.snake-stage { width:min(100%, 62dvh); margin:0 auto; }
+.snake-stage canvas { width:100%; height:auto; aspect-ratio:1/1; }
+.arcade-scoreboard { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-top:0; width:min(100%, 62dvh); margin:0 auto; }
+.arcade-scoreboard.cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.arcade-scoreboard > div { display:flex; flex-direction:column; gap:6px; padding:13px 14px; min-width:0; }
+.arcade-scoreboard > div + div { border-left:1px solid var(--line); }
+.arcade-scoreboard span { color:var(--muted); font:700 9px/1.2 ui-monospace,monospace; letter-spacing:.07em; }
+.arcade-scoreboard strong { font:700 clamp(15px,2.6vw,21px)/1.2 ui-monospace,monospace; }
+.arcade-controls { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; justify-content:center; }
+.arcade-controls button { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:11px 15px; min-height:42px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; }
+.arcade-dpad { display:grid; grid-template-columns:repeat(3,64px); gap:8px; justify-content:center; margin-top:14px; }
+.arcade-dpad--five { grid-template-columns:repeat(5,minmax(0,64px)); }
+.arcade-pad-btn { height:46px; display:grid; place-items:center; border:1px solid var(--line); border-radius:3px; background:var(--surface); color:var(--text); cursor:pointer; touch-action:manipulation; user-select:none; }
+.arcade-pad-btn:active { background:var(--surface-2); }
+@media (hover:hover) and (pointer:fine) { .arcade-dpad { display:none; } }
+.tetris-layout { display:flex; gap:12px; justify-content:center; align-items:flex-start; }
+.tetris-stage { flex:0 1 auto; height:min(62dvh, 520px); aspect-ratio:1/2; max-width:60%; }
+.tetris-stage canvas { height:100%; width:100%; }
+.tetris-side { display:flex; flex-direction:column; gap:8px; flex:0 0 112px; }
+.tetris-card { border:1px solid var(--line); padding:9px 10px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.tetris-card span { color:var(--muted); font:700 9px/1.2 ui-monospace,monospace; letter-spacing:.07em; }
+.tetris-card strong { font:700 17px/1.2 ui-monospace,monospace; overflow:hidden; text-overflow:ellipsis; }
+.tetris-card canvas { width:100%; height:auto; aspect-ratio:1/1; image-rendering:pixelated; }
+@media(max-width:480px) { .game-modal-body { padding:10px; } .tetris-side { flex-basis:92px; } .arcade-dpad--five { grid-template-columns:repeat(5,1fr); } }

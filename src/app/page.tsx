@@ -27,7 +27,7 @@ const nav = [
   { href: "/education", name: "Education", Icon: GraduationCap },
   { href: "/activity", name: "Activity", Icon: CalendarDays },
   { href: "/contact", name: "Contact", Icon: Mail },
-  { href: "/game", name: "Game", Icon: Gamepad2 },
+  { href: "/games", name: "Play Games", Icon: Gamepad2 },
 ];
 
 function monogram(name: string) {
