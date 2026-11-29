@@ -9,12 +9,12 @@ import { useMemo, useState } from "react";
 import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import {
   ArrowRight, ArrowUpRight, BriefcaseBusiness, Check,
-  ChevronDown, Copy, ExternalLink, FileText, Github, GraduationCap,
+  ChevronDown, Copy, FileText, Github, GraduationCap,
   Home, Linkedin, Mail, MapPin, Menu, Moon, Search, Send, Sun, UserRound,
   X, Layers3, CalendarDays, MessageCircle, Gamepad2,
 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { TechItem, TechLogo } from "@/components/tech-logo";
+import { TechItem } from "@/components/tech-logo";
 import Link from "next/link";
 import { GithubContributions } from "@/components/github-contributions";
 
@@ -86,7 +86,7 @@ export default function OverviewPage() {
       </div>
     </header>
     {mobileOpen && <button type="button" className="drawer-shade" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
-    <div className="layout">
+    <div className="layout layout--no-right">
       <aside className={`left-sidebar ${mobileOpen ? "left-sidebar--open" : ""}`}>
         <div className="mobile-drawer-head"><strong>Navigation</strong><button className="icon-button" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={20}/></button></div>
         <span className="side-label">MENU</span>
@@ -120,12 +120,6 @@ export default function OverviewPage() {
         <section className="contact-panel panel" id="contact"><span className="eyebrow">05 / GET IN TOUCH</span><h2>Have something in mind?<br/><span>Let&apos;s connect.</span></h2><p>Whether it&apos;s a project, an internship opportunity, or simply a conversation about technology, feel free to reach out.</p><div className="contact-actions"><ContactEmailModalButton label="Send an email" /><button className="button button-outline" onClick={copyEmail}>{copied ? <Check size={16}/> : <Copy size={16}/>} {copied ? "Email copied" : "Copy email"}</button></div><a className="plain-email" href={`mailto:${portfolio.email}`}>{portfolio.email}</a></section>
         <footer className="main-footer"><span>© {year} {portfolio.name}. Built with care.</span><span>Next.js · TypeScript · CSS</span></footer>
       </main>
-      <aside className="right-sidebar">
-        <div className="right-panel panel"><div className="right-heading"><h2>Profile details</h2><span>ABOUT</span></div><div className="detail-row"><MapPin size={18}/><span>Based in <strong>{portfolio.location}</strong></span></div><div className="detail-row"><GraduationCap size={18}/><span>Studying <strong>Computer Science</strong></span></div><div className="detail-row"><BriefcaseBusiness size={18}/><span><strong>Open to new opportunities</strong></span></div><button className="full-width-action" onClick={() => jump("about")}>More about me <ArrowRight size={16}/></button></div>
-        <div className="right-panel panel"><div className="right-heading"><h2>Currently exploring</h2><span>STACK</span></div><div className="quick-stack"><span className="stack-mark"><TechLogo name="TypeScript"/></span><div><strong>TypeScript</strong><small>Type-safe development</small></div></div><div className="quick-stack"><span className="stack-mark"><TechLogo name="Next.js"/></span><div><strong>Next.js</strong><small>React framework</small></div></div><div className="quick-stack"><span className="stack-mark"><TechLogo name="MySQL"/></span><div><strong>Database design</strong><small>Data & backend fundamentals</small></div></div><button className="text-action" onClick={() => jump("skills")}>Explore my stack <ArrowUpRight size={15}/></button></div>
-        <div className="right-panel panel connect-panel"><div className="right-heading"><h2>Find me online</h2><span>LINKS</span></div><a href={portfolio.github} target="_blank" rel="noreferrer"><Github size={19}/>GitHub<ExternalLink size={15}/></a><a href={portfolio.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19}/>LinkedIn<ExternalLink size={15}/></a><ContactEmailModalButton className="connect-email-button" label="Email" /></div>
-        <div className="sidebar-note"><span className="status-dot"/>Available for internships and collaborations.<p>A minimal space to share my work and progress.</p></div>
-      </aside>
     </div>
   </div>;
 }
