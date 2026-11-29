@@ -20,14 +20,14 @@ import { GithubContributions } from "@/components/github-contributions";
 
 const nav = [
   { href: "/", name: "Overview", Icon: Home },
-  { href: "/about", name: "About me", Icon: UserRound },
+  { href: "/about", name: "About Me", Icon: UserRound },
   { href: "/projects", name: "Projects", Icon: BriefcaseBusiness },
   { href: "/achievements", name: "Achievements", Icon: GraduationCap },
-  { href: "/skills", name: "Tech stack", Icon: Layers3 },
+  { href: "/skills", name: "Tech Stack", Icon: Layers3 },
   { href: "/education", name: "Education", Icon: GraduationCap },
   { href: "/activity", name: "Activity", Icon: CalendarDays },
   { href: "/contact", name: "Contact", Icon: Mail },
-  { href: "/games", name: "Play games", Icon: Gamepad2 },
+  { href: "/games", name: "Play Games", Icon: Gamepad2 },
 ];
 
 function monogram(name: string) {

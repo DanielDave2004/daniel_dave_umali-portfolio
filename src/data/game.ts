@@ -1,7 +1,7 @@
-/** Editable settings for the "Play games" arcade page. */
+/** Editable settings for the "Play Games" arcade page. */
 export const gameSettings = {
-  gameTitle: "Play games",
-  heading: "Play games",
+  gameTitle: "Play Games",
+  heading: "Play Games",
   description: "A tiny pixel arcade. Pick a game, play it in a pop-up window, and chase your personal best.",
   playerLabel: "Daniel on a rocket",
 } as const;

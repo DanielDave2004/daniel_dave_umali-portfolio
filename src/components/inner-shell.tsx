@@ -13,7 +13,7 @@ const navigation = [
   { href: "/about", title: "About", icon: UserRound },
   { href: "/projects", title: "Projects", icon: BriefcaseBusiness },
   { href: "/achievements", title: "Achievements", icon: Award },
-  { href: "/skills", title: "Tech stack", icon: Layers3 },
+  { href: "/skills", title: "Tech Stack", icon: Layers3 },
   { href: "/education", title: "Education", icon: GraduationCap },
   { href: "/activity", title: "Activity", icon: Activity },
   { href: "/contact", title: "Contact", icon: Mail },
