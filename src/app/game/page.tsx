@@ -4,7 +4,7 @@ import { InnerShell } from "@/components/inner-shell";
 import { gameSettings } from "@/data/game";
 
 export const metadata: Metadata = {
-  title: `${gameSettings.gameTitle} | Developer Portfolio`,
+  title: `${gameSettings.gameTitle} | Daniel Dave M. Umali`,
   description: gameSettings.description,
 };
 
