@@ -605,3 +605,8 @@
 .tetris-card strong { font:700 17px/1.2 ui-monospace,monospace; overflow:hidden; text-overflow:ellipsis; }
 .tetris-card canvas { width:100%; height:auto; aspect-ratio:1/1; image-rendering:pixelated; }
 @media(max-width:480px) { .game-modal-body { padding:10px; } .tetris-side { flex-basis:92px; } .arcade-dpad--five { grid-template-columns:repeat(5,1fr); } }
+
+/* Inner pages have no right column: let the content fill the freed space. */
+@media (min-width: 1191px) {
+  .site-shell .layout.layout--no-right { grid-template-columns: 238px minmax(0, 1fr); }
+}

@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, ArrowUpRight, Award, BriefcaseBusiness, Layers3, FileText, Github, GraduationCap, Home, Linkedin, Mail, MapPin, Menu, Moon, Gamepad2, Sun, Trophy, UserRound, X } from "lucide-react";
+import { Activity, ArrowUpRight, Award, BriefcaseBusiness, Layers3, Github, GraduationCap, Home, Linkedin, Mail, Menu, Moon, Gamepad2, Sun, Trophy, UserRound, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { BrandLogo } from "@/components/brand-logo";
 
@@ -32,7 +32,7 @@ export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO"
       <button className="icon-button inner-theme" onClick={toggleTheme} aria-label="Toggle dark mode">{theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}</button>
     </div></header>
     {menuOpen && <button className="drawer-shade inner-shade" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
-    <div className="layout">
+    <div className="layout layout--no-right">
       <aside className={`left-sidebar ${menuOpen ? "left-sidebar--open" : ""}`}>
         <div className="mobile-drawer-head"><strong>Navigation</strong><button className="icon-button" onClick={() => setMenuOpen(false)} aria-label="Close navigation"><X size={19}/></button></div>
         <span className="side-label">MENU</span>
@@ -43,7 +43,6 @@ export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO"
       </aside>
       <main className="main-column inner-main"><div className="inner-page-heading panel"><div className="inner-heading-cover"><span>{eyebrow} / {title.toUpperCase()}</span><span>DEVELOPER SPACE</span></div><div className="inner-heading-body"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><div className="inner-breadcrumb"><Link href="/">Home</Link><span>/</span><strong>{title}</strong></div></div></div>{children}
       <footer className="main-footer"><span>© {new Date().getFullYear()} {portfolio.name}</span><span>Next.js · TypeScript · CSS</span></footer></main>
-      <aside className="right-sidebar"><div className="right-panel panel"><div className="right-heading"><h2>Profile details</h2><span>ABOUT</span></div><div className="detail-row"><MapPin size={17}/><span>Based in <strong>{portfolio.location}</strong></span></div><div className="detail-row"><GraduationCap size={17}/><span>{portfolio.education.degree}</span></div><div className="detail-row"><FileText size={17}/><span>{portfolio.availability}</span></div><Link className="full-width-action" href="/about">Read my profile <ArrowUpRight size={15}/></Link></div><div className="right-panel panel"><div className="right-heading"><h2>Browse sections</h2><span>EXPLORE</span></div><div className="inner-side-pages">{navigation.slice(2).map(({href,title,icon: Icon}) => <Link href={href} key={href}><Icon size={16}/>{title}<ArrowUpRight size={13}/></Link>)}</div></div><div className="sidebar-note">Content is editable in <code>src/data/portfolio.ts</code>.</div></aside>
     </div>
   </div>;
 }
