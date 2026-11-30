@@ -623,7 +623,7 @@
 /* Achievements: frame each image with a small border and breathing room. */
 .achievement-image-trigger { padding:12px; background:var(--surface-2, #f1f1f1); border-bottom:1px solid var(--line); }
 .achievement-image-trigger { aspect-ratio:auto; }
-.achievement-image-trigger img { height:auto; object-fit:fill; background:transparent; border:1px solid var(--line); border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.achievement-image-trigger img { width:100%; height:auto; aspect-ratio:1.4; object-fit:cover; background:transparent; border:1px solid var(--line); border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
 .achievement-zoom { right:22px; bottom:22px; }
 .achievement-modal-image { padding:14px; }
 .achievement-modal-image img { border:1px solid var(--line); border-radius:4px; background:#fff; max-height:70vh; }
