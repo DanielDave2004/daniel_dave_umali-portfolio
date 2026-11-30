@@ -4,31 +4,18 @@ import { ResumeModalButton } from "@/components/resume-modal";
 import { ContactEmailModalButton } from "@/components/contact-email-modal";
 import { media } from "@/data/media";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteSidebar } from "@/components/inner-shell";
 
 import { useMemo, useState } from "react";
 import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import {
   ArrowRight, ArrowUpRight, BriefcaseBusiness, Check,
-  ChevronDown, Copy, FileText, Github, GraduationCap,
-  Home, Linkedin, Mail, MapPin, Menu, Moon, Search, Send, Sun, UserRound,
-  X, Layers3, CalendarDays, MessageCircle, Gamepad2,
-} from "lucide-react";
+  Copy, FileText, GraduationCap,
+  MapPin, Menu, Moon, Search, Send, Sun, Layers3, CalendarDays, } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { TechItem } from "@/components/tech-logo";
 import Link from "next/link";
 import { GithubContributions } from "@/components/github-contributions";
-
-const nav = [
-  { href: "/", name: "Overview", Icon: Home },
-  { href: "/about", name: "About Me", Icon: UserRound },
-  { href: "/projects", name: "Projects", Icon: BriefcaseBusiness },
-  { href: "/achievements", name: "Achievements", Icon: GraduationCap },
-  { href: "/skills", name: "Tech Stack", Icon: Layers3 },
-  { href: "/education", name: "Education", Icon: GraduationCap },
-  { href: "/activity", name: "Activity", Icon: CalendarDays },
-  { href: "/contact", name: "Contact", Icon: Mail },
-  { href: "/games", name: "Play Games", Icon: Gamepad2 },
-];
 
 function monogram(name: string) {
   return name.split(" ").filter(Boolean).slice(0, 2).map(part => part[0]?.toUpperCase()).join("") || "YN";
@@ -87,15 +74,7 @@ export default function OverviewPage() {
     </header>
     {mobileOpen && <button type="button" className="drawer-shade" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
     <div className="layout layout--no-right">
-      <aside className={`left-sidebar ${mobileOpen ? "left-sidebar--open" : ""}`}>
-        <div className="mobile-drawer-head"><strong>Navigation</strong><button className="icon-button" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={20}/></button></div>
-        <span className="side-label">MENU</span>
-        <nav className="side-nav" aria-label="Main navigation">{nav.map(({href,name,Icon}) => <Link key={href} href={href} className={href === "/" ? "selected" : ""}><Icon size={19} strokeWidth={1.9}/><span>{name}</span>{href === "/" && <span className="active-indicator"/>}</Link>)}</nav>
-        <div className="side-divider"/>
-        <span className="side-label">CONNECT</span>
-        <div className="side-nav side-nav--secondary"><a href={portfolio.github} target="_blank" rel="noreferrer"><Github size={19}/>GitHub<ArrowUpRight className="side-ext" size={14}/></a><a href={portfolio.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19}/>LinkedIn<ArrowUpRight className="side-ext" size={14}/></a></div>
-        <div className="side-footer"><span className="online-pulse"/>Open to opportunities<p>© {year} {portfolio.name}</p></div>
-      </aside>
+      <SiteSidebar open={mobileOpen} onClose={() => setMobileOpen(false)} path="/" />
       <main className="main-column" id="overview">
         <div className="profile-card panel">
           <div className="cover-art" style={{backgroundImage:`linear-gradient(90deg,rgba(10,10,10,.25),rgba(10,10,10,.08)),url(${media.cover})`,backgroundSize:"cover",backgroundPosition:"center"}}><span className="cover-kicker">DESIGN / DEVELOPMENT / IDEAS</span><div className="cover-graphic"><span className="cover-circle cover-circle-one"/><span className="cover-circle cover-circle-two"/><span className="cover-circle cover-circle-three"/></div><span className="cover-right">PORTFOLIO<br/>{year}</span></div>

@@ -10,7 +10,7 @@ import { BrandLogo } from "@/components/brand-logo";
 
 const navigation = [
   { href: "/", title: "Overview", icon: Home },
-  { href: "/about", title: "About", icon: UserRound },
+  { href: "/about", title: "About Me", icon: UserRound },
   { href: "/projects", title: "Projects", icon: BriefcaseBusiness },
   { href: "/achievements", title: "Achievements", icon: Award },
   { href: "/skills", title: "Tech Stack", icon: Layers3 },
@@ -19,6 +19,20 @@ const navigation = [
   { href: "/contact", title: "Contact", icon: Mail },
   { href: "/games", title: "Play Games", icon: Gamepad2 },
 ];
+
+/** The one sidebar used on the home page and every inner page, so they always look identical. */
+export function SiteSidebar({ open, onClose, path }: { open: boolean; onClose: () => void; path: string }) {
+  return (
+  <aside className={`left-sidebar ${open ? "left-sidebar--open" : ""}`}>
+    <div className="mobile-drawer-head"><strong>Navigation</strong><button className="icon-button" onClick={() => onClose()} aria-label="Close navigation"><X size={19}/></button></div>
+    <span className="side-label">MENU</span>
+    <nav className="side-nav" aria-label="Main navigation">{navigation.map(({href,title,icon: Icon}) => <Link key={href} href={href} onClick={() => onClose()} className={href === "/" ? (path === href ? "selected" : "") : (path === href || path.startsWith(`${href}/`) ? "selected" : "")}><Icon size={18}/><span>{title}</span></Link>)}</nav>
+    <div className="side-divider"/><span className="side-label">CONNECT</span>
+    <nav className="side-nav side-nav--secondary"><a href={portfolio.github} target="_blank" rel="noreferrer"><Github size={18}/>GitHub<ArrowUpRight className="side-ext" size={14}/></a><a href={portfolio.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/>LinkedIn<ArrowUpRight className="side-ext" size={14}/></a></nav>
+    <div className="side-footer">{portfolio.availability}<p>© {new Date().getFullYear()} {portfolio.name}</p></div>
+  </aside>
+  );
+}
 
 export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO" }: {children: ReactNode; title: string; description: string; eyebrow?: string}) {
   const path = usePathname();
@@ -33,14 +47,7 @@ export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO"
     </div></header>
     {menuOpen && <button className="drawer-shade inner-shade" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     <div className="layout layout--no-right">
-      <aside className={`left-sidebar ${menuOpen ? "left-sidebar--open" : ""}`}>
-        <div className="mobile-drawer-head"><strong>Navigation</strong><button className="icon-button" onClick={() => setMenuOpen(false)} aria-label="Close navigation"><X size={19}/></button></div>
-        <span className="side-label">MENU</span>
-        <nav className="side-nav" aria-label="Main navigation">{navigation.map(({href,title,icon: Icon}) => <Link key={href} href={href} onClick={() => setMenuOpen(false)} className={href === "/" ? (path === href ? "selected" : "") : (path === href || path.startsWith(`${href}/`) ? "selected" : "")}><Icon size={18}/><span>{title}</span></Link>)}</nav>
-        <div className="side-divider"/><span className="side-label">CONNECT</span>
-        <nav className="side-nav side-nav--secondary"><a href={portfolio.github} target="_blank" rel="noreferrer"><Github size={18}/>GitHub<ArrowUpRight className="side-ext" size={14}/></a><a href={portfolio.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/>LinkedIn<ArrowUpRight className="side-ext" size={14}/></a></nav>
-        <div className="side-footer">{portfolio.availability}<p>© {new Date().getFullYear()} {portfolio.name}</p></div>
-      </aside>
+      <SiteSidebar open={menuOpen} onClose={() => setMenuOpen(false)} path={path} />
       <main className="main-column inner-main"><div className="inner-page-heading panel"><div className="inner-heading-cover"><span>{eyebrow} / {title.toUpperCase()}</span><span>DEVELOPER SPACE</span></div><div className="inner-heading-body"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><div className="inner-breadcrumb"><Link href="/">Home</Link><span>/</span><strong>{title}</strong></div></div></div>{children}
       <footer className="main-footer"><span>© {new Date().getFullYear()} {portfolio.name}</span><span>Next.js · TypeScript · CSS</span></footer></main>
     </div>
