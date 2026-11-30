@@ -303,10 +303,12 @@
   }
 }
 
-/* Give the active navigation icon and label a little room after the dark line. */
-.site-shell .left-sidebar .side-nav > a.selected,
-.site-shell .left-sidebar .side-nav > button.selected {
-  padding-left: 12px !important;
+/* Active item: just the filled highlight and bold label. No dark bar, and the
+   icon/label stay perfectly aligned with the other items (nothing shifts right). */
+.site-shell .left-sidebar .side-nav a.selected::before,
+.site-shell .left-sidebar .side-nav button.selected::before {
+  display: none !important;
+  content: none !important;
 }
 
 /* No duplicate profile intro: let MENU start just below the site header. */
