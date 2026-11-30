@@ -1,6 +1,6 @@
 /** Optional content to personalize later. No invented achievements or work experience. */
 export const siteContent = {
-  headline: "Software Engineering Student | Full-Stack Developer",
+  headline: "Computer Science Student | Full-Stack Developer",
   heroLabel: "DEVELOPER PORTFOLIO",
   currentlyLearning: ["Next.js", "TypeScript", "Full-stack development"],
   interests: ["Web development", "Mobile applications", "Software engineering"],

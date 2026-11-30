@@ -3,16 +3,41 @@ import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 import "./sidebar-theme.css";
 import { CircleCursor } from "@/components/circle-cursor";
+import { googleVerification, siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: `${portfolio.name} | Software Engineering Student | Full-Stack Developer`,
+  metadataBase: new URL(siteUrl),
+  title: { default: `${portfolio.name} | Computer Science Student`, template: "%s" },
   description: portfolio.intro,
+  robots: { index: true, follow: true },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+  openGraph: {
+    type: "website",
+    siteName: portfolio.name,
+    title: `${portfolio.name} | Computer Science Student`,
+    description: portfolio.intro,
+    images: [{ url: "/images/danieldaveumali.jpg" }],
+  },
+  twitter: { card: "summary", title: `${portfolio.name} | Computer Science Student`, description: portfolio.intro },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: portfolio.name,
+  jobTitle: portfolio.role,
+  description: portfolio.intro,
+  url: siteUrl,
+  sameAs: [portfolio.github, portfolio.linkedin],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<CircleCursor /></body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        {children}<CircleCursor />
+      </body>
     </html>
   );
 }

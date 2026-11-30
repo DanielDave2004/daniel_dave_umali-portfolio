@@ -2,7 +2,7 @@
 export const portfolio = {
   name: "Daniel Dave M. Umali",
   initials: "DU",
-  role: "Software Engineering Student | Full-Stack Developer",
+  role: "Computer Science Student | Full-Stack Developer",
   location: "Sariaya, Quezon, Philippines",
   availability: "Seeking an on-the-job training (OJT) opportunity",
   email: "danieldaveumali102804@gmail.com",
