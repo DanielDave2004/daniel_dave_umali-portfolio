@@ -113,7 +113,7 @@ export const portfolio = {
 export const certifications = [
   {
     id: "fcc-responsive-web-design",
-    title: "Responsive Web Design",
+    title: "Responsive Web Design Certification",
     issuer: "freeCodeCamp",
     date: "October 2026",
     category: "Web Development",
