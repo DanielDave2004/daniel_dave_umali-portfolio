@@ -5,7 +5,7 @@ import "./sidebar-theme.css";
 import { CircleCursor } from "@/components/circle-cursor";
 
 export const metadata: Metadata = {
-  title: `${portfolio.name} | Full-Stack Developer`,
+  title: `${portfolio.name} | Software Engineering Student | Full-Stack Developer`,
   description: portfolio.intro,
 };
 
