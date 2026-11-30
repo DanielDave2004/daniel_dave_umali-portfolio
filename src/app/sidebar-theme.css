@@ -303,12 +303,15 @@
   }
 }
 
-/* Active item: just the filled highlight and bold label. No dark bar, and the
-   icon/label stay perfectly aligned with the other items (nothing shifts right). */
+/* Active item keeps the dark strap, set well away from the icon. Every item gets the
+   same left padding, so icons and labels stay aligned and nothing shifts when selected. */
+.site-shell .left-sidebar .side-nav > a,
+.site-shell .left-sidebar .side-nav > button {
+  padding-left: 22px !important;
+}
 .site-shell .left-sidebar .side-nav a.selected::before,
 .site-shell .left-sidebar .side-nav button.selected::before {
-  display: none !important;
-  content: none !important;
+  left: 7px !important;
 }
 
 /* No duplicate profile intro: let MENU start just below the site header. */
