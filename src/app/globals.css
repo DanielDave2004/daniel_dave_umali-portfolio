@@ -622,8 +622,11 @@
 
 /* Achievements: frame each image with a small border and breathing room. */
 .achievement-image-trigger { padding:12px; background:var(--surface-2, #f1f1f1); border-bottom:1px solid var(--line); }
-.achievement-image-trigger { aspect-ratio:auto; }
-.achievement-image-trigger img { width:100%; height:auto; aspect-ratio:1.4; object-fit:cover; background:transparent; border:1px solid var(--line); border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.achievement-image-trigger { aspect-ratio:auto; position:relative; overflow:hidden; }
+/* Same-size frame for every certificate: the whole image is shown (nothing cropped) and the
+   spare space is filled with a blurred copy of the image instead of white bars. */
+.achievement-image-trigger::before { content:""; position:absolute; inset:12px; background:var(--cert) center/cover no-repeat; filter:blur(14px) saturate(1.1); transform:scale(1.15); clip-path:inset(0 round 4px); opacity:.9; }
+.achievement-image-trigger img { position:relative; width:100%; height:auto; aspect-ratio:1.4; object-fit:contain; background:transparent; border:0; border-radius:4px; box-shadow:none; }
 .achievement-zoom { right:22px; bottom:22px; }
 .achievement-modal-image { padding:14px; }
 .achievement-modal-image img { border:1px solid var(--line); border-radius:4px; background:#fff; max-height:70vh; }

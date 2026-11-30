@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Award, Trophy, CalendarDays, Image as ImageIcon, X, ExternalLink } from "lucide-react";
 import { certifications, competitions } from "@/data/portfolio";
@@ -33,7 +33,7 @@ export function AchievementGallery() {
  },[active]);
  return <><div className="achievement-filter" role="group" aria-label="Filter achievements">{["All","Certification","Competition"].map(f=><button key={f} className={filter===f?"chosen":""} onClick={()=>setFilter(f)}>{f === "All" ? "All" : `${f}s`}</button>)}</div>
  <div className="achievement-grid">{entries.filter(e => filter === "All" || e.type === filter).map(item => <article className="achievement-card" key={item.id}>
-  <button className="achievement-image-trigger" onClick={()=>setActive(item)} aria-label={`View image for ${item.title}`}>
+  <button className="achievement-image-trigger" style={{ "--cert": `url("${item.image}")` } as CSSProperties} onClick={()=>setActive(item)} aria-label={`View image for ${item.title}`}>
    <img src={item.image} alt={`${item.type} image for ${item.title}`} loading="lazy" />
    <span className="achievement-zoom"><ImageIcon size={15}/> View image</span>
   </button>
