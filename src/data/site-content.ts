@@ -7,8 +7,8 @@ export const siteContent = {
   opportunities: ["On-the-job training", "Internships", "Academic collaborations"],
   socialLinks: [
     { label: "GitHub", url: "https://github.com/DanielDave2004" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/danieldaveumali/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/danieldavemumali/" },
   ],
-  featuredProjectSlugs: ["thesis-and-system-documentation", "personal-portfolio"],
+  featuredProjectSlugs: ["greenway-smart-waste-management", "idframe-studio", "knovara"],
   announcements: [] as { title: string; date: string; description: string }[],
 };
