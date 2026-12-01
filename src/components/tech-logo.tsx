@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Bug, ClipboardCheck, FileText, MessageSquare, Network, type LucideIcon } from "lucide-react";
 
 /**
  * Library-hosted SVGs only. No local /stack/*.svg, inline custom art, or data URLs.
@@ -29,6 +30,24 @@ const simpleIcons: Record<string, string> = {
   Netlify: "netlify",
   "Google Gemini": "googlegemini",
   Claude: "claude",
+  Vite: "vite",
+  FastAPI: "fastapi",
+  "Cloudflare Workers": "cloudflareworkers",
+  Render: "render",
+  PostgreSQL: "postgresql",
+  Supabase: "supabase",
+  Blogger: "blogger",
+  Gemini: "googlegemini",
+  "Gemini API": "googlegemini",
+};
+
+/** Skills with no brand logo get a clean line icon instead of a blank tile. */
+const genericIcons: Record<string, LucideIcon> = {
+  "REST APIs": Network,
+  "Prompt Engineering": MessageSquare,
+  "Manual Testing": ClipboardCheck,
+  Debugging: Bug,
+  "Thesis / System Documentation": FileText,
 };
 
 const simple = (slug: string, major = 16) =>
@@ -95,6 +114,16 @@ export function TechItem({ name }: { name: string }) {
   const [index, setIndex] = useState(0);
   useEffect(() => setIndex(0), [name]);
   const src = sources[index];
+
+  const Generic = genericIcons[name];
+  if (!src && Generic) {
+    return (
+      <span className="tech-item">
+        <span className="tech-icon-wrap"><Generic size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+        <span className="tech-item__label">{name}</span>
+      </span>
+    );
+  }
 
   if (!src) {
     return <span className="tech-item tech-item--text-only"><span className="tech-item__label">{name}</span></span>;

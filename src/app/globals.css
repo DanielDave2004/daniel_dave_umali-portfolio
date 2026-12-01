@@ -630,3 +630,9 @@
 .achievement-zoom { right:22px; bottom:22px; }
 .achievement-modal-image { padding:14px; }
 .achievement-modal-image img { border:1px solid var(--line); border-radius:4px; background:#fff; max-height:70vh; }
+
+/* Tech stack: no box around the logo, and every tile (with or without a logo) is the same height. */
+.tech-item { min-height: 42px; box-sizing: border-box; align-items: center; }
+.tech-item .tech-icon-wrap { border: 0 !important; background: transparent !important; width: 20px; height: 20px; padding: 0; }
+.tech-item .tech-icon-wrap svg { display: block; color: var(--text); }
+.tech-item--text-only { justify-content: center; }
