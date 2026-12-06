@@ -1,5 +1,7 @@
 "use client";
 
+import { PortfolioAssistantButton } from "@/components/portfolio-assistant";
+
 import { useState, type ReactNode } from "react";
 import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import Link from "next/link";
@@ -59,6 +61,7 @@ export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO"
       <button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
       <Link className="brand" href="/"><span className="brand-mark" style={{width:46,height:36,padding:0,border:0,background:"transparent",color:"var(--text)",borderRadius:0,flexShrink:0}}><BrandLogo style={{width:"100%",height:"100%",display:"block"}} /></span><span className="brand-name">{portfolio.name}<small>DEVELOPER SPACE</small></span></Link>
       <nav className="inner-quick-links" aria-label="Quick links"><Link href="/projects">Projects</Link><Link href="/achievements">Achievements</Link></nav>
+      <PortfolioAssistantButton />
       <button className="icon-button inner-theme" onClick={toggleTheme} aria-label="Toggle dark mode">{theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}</button>
     </div></header>
     {menuOpen && <button className="drawer-shade inner-shade" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}

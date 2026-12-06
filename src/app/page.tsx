@@ -1,5 +1,7 @@
 "use client";
 
+import { PortfolioAssistantButton } from "@/components/portfolio-assistant";
+
 import { ResumeModalButton } from "@/components/resume-modal";
 import { ContactEmailModalButton } from "@/components/contact-email-modal";
 import { media } from "@/data/media";
@@ -69,7 +71,7 @@ export default function OverviewPage() {
         <button className="brand" onClick={() => jump("top")} aria-label="Go to top"><span className="brand-mark" style={{width:46,height:36,padding:0,border:0,background:"transparent",color:"var(--text)",borderRadius:0,flexShrink:0}}><BrandLogo style={{width:"100%",height:"100%",display:"block"}} /></span><span className="brand-name">{portfolio.name}<small>DEVELOPER SPACE</small></span></button>
         <div className="header-search"><Search size={17}/><input aria-label="Search projects" placeholder="Search Projects and Skills..." value={query} onChange={e => {setQuery(e.target.value);setSearchOpen(Boolean(e.target.value));}} onFocus={() => setSearchOpen(Boolean(query))}/><kbd>/</kbd>{searchOpen && <div className="search-results"><span className="eyebrow">SEARCH RESULTS</span>{filteredProjects.length ? filteredProjects.map(p => <button key={p.number} onClick={() => jump("projects")}><BriefcaseBusiness size={15}/>{p.title}<ArrowRight size={14}/></button>) : <p>No matching projects. Try a different keyword.</p>}</div>}</div>
         <nav className="header-links" aria-label="Quick links"><Link href="/projects">Work</Link><Link href="/achievements">Achievements</Link></nav>
-        <div className="header-actions"><button className="icon-button theme-button" title="Toggle theme" aria-label="Toggle theme" onClick={toggleTheme}>{theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}</button></div>
+        <div className="header-actions"><PortfolioAssistantButton /><button className="icon-button theme-button" title="Toggle theme" aria-label="Toggle theme" onClick={toggleTheme}>{theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}</button></div>
       </div>
     </header>
     {mobileOpen && <button type="button" className="drawer-shade" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
