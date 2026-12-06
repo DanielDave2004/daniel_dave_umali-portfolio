@@ -8,7 +8,7 @@ import { googleVerification, siteUrl } from "@/data/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Computer Science Student | Full-Stack Developer",
+    default: "Daniel Dave Umali - Computer Science Student | Full-Stack Developer",
     template: "%s",
   },
   description: portfolio.intro,
