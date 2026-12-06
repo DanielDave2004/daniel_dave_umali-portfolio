@@ -636,3 +636,32 @@
 .tech-item .tech-icon-wrap { border: 0 !important; background: transparent !important; width: 20px; height: 20px; padding: 0; }
 .tech-item .tech-icon-wrap svg { display: block; color: var(--text); }
 .tech-item--text-only { justify-content: center; }
+
+/* Keep the page gutter in place when a modal locks scrolling. */
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text) 24%, var(--bg)) var(--bg);
+}
+
+/* Older WebKit releases use their scrollbar pseudo-elements. */
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border: 1px solid var(--bg);
+    border-radius: 8px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+}
