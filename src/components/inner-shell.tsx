@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, ArrowUpRight, Award, BriefcaseBusiness, Layers3, Github, GraduationCap, Home, Linkedin, Mail, Menu, Moon, Gamepad2, Sun, Trophy, UserRound, X } from "lucide-react";
+import { Activity, ArrowUpRight, Award, BriefcaseBusiness, Layers3, Github, GraduationCap, Home, Linkedin, Mail, Menu, Moon, Gamepad2, Sun, UserRound, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { BrandLogo } from "@/components/brand-logo";
 
@@ -49,18 +49,37 @@ export function SiteSidebar({ open, onClose, path }: { open: boolean; onClose: (
   );
 }
 
+export function SiteHeader({ onOpenMenu }: { onOpenMenu: () => void }) {
+  const { theme, toggleTheme } = usePortfolioTheme();
+
+  return (
+    <header className="topbar">
+      <div className="topbar-inner shared-topbar">
+        <Link className="brand" href="/">
+          <span className="brand-mark" style={{ width: 46, height: 36, padding: 0, border: 0, background: "transparent", color: "var(--text)", borderRadius: 0, flexShrink: 0 }}>
+            <BrandLogo style={{ width: "100%", height: "100%", display: "block" }} />
+          </span>
+          <span className="brand-name">{portfolio.name}<small>DEVELOPER SPACE</small></span>
+        </Link>
+        <div className="header-actions">
+          <PortfolioAssistantButton />
+          <button className="icon-button theme-button" type="button" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme">
+            {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
+          </button>
+        </div>
+        <button className="mobile-menu icon-button" type="button" onClick={onOpenMenu} aria-label="Open navigation">
+          <Menu size={21} />
+        </button>
+      </div>
+    </header>
+  );
+}
+
 export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO" }: {children: ReactNode; title: string; description: string; eyebrow?: string}) {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, toggleTheme } = usePortfolioTheme();
   return <div className="site-shell">
-    <header className="topbar"><div className="topbar-inner inner-topbar">
-      <button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
-      <Link className="brand" href="/"><span className="brand-mark" style={{width:46,height:36,padding:0,border:0,background:"transparent",color:"var(--text)",borderRadius:0,flexShrink:0}}><BrandLogo style={{width:"100%",height:"100%",display:"block"}} /></span><span className="brand-name">{portfolio.name}<small>DEVELOPER SPACE</small></span></Link>
-      <nav className="inner-quick-links" aria-label="Quick links"><Link href="/projects">Projects</Link><Link href="/achievements">Achievements</Link></nav>
-      <PortfolioAssistantButton />
-      <button className="icon-button inner-theme" onClick={toggleTheme} aria-label="Toggle dark mode">{theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}</button>
-    </div></header>
+    <SiteHeader onOpenMenu={() => setMenuOpen(true)} />
     {menuOpen && <button className="drawer-shade inner-shade" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     <div className="layout layout--no-right">
       <SiteSidebar open={menuOpen} onClose={() => setMenuOpen(false)} path={path} />

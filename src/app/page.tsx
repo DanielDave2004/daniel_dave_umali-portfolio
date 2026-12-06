@@ -1,19 +1,16 @@
 "use client";
 
-import { PortfolioAssistantButton } from "@/components/portfolio-assistant";
 
 import { ResumeModalButton } from "@/components/resume-modal";
 import { ContactEmailModalButton } from "@/components/contact-email-modal";
 import { media } from "@/data/media";
-import { BrandLogo } from "@/components/brand-logo";
-import { SiteSidebar } from "@/components/inner-shell";
+import { SiteHeader, SiteSidebar } from "@/components/inner-shell";
 
 import { useMemo, useState } from "react";
-import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import {
-  ArrowRight, ArrowUpRight, BriefcaseBusiness, Check,
+  ArrowRight, ArrowUpRight, Check,
   Copy, FileText, GraduationCap,
-  MapPin, Menu, Moon, Search, Send, Sun, Layers3, CalendarDays, } from "lucide-react";
+  MapPin, Layers3, CalendarDays, } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { TechStack } from "@/components/tech-logo";
 import Link from "next/link";
@@ -39,19 +36,15 @@ function ProjectArt({ type, number }: { type: string; number: string }) {
 }
 
 export default function OverviewPage() {
-  const { theme, toggleTheme } = usePortfolioTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState("All Work");
-  const [query, setQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const year = new Date().getFullYear();
 
   const filteredProjects = useMemo(() => portfolio.projects.filter((p) => {
     const matchCategory = projectFilter === "All Work" || (projectFilter === "Development" ? p.category.includes("WEB") : p.category.includes("CAPSTONE") || p.category.includes("ACADEMIC"));
-    const text = `${p.title} ${p.description} ${p.stack.join(" ")}`.toLowerCase();
-    return matchCategory && text.includes(query.toLowerCase());
-  }), [projectFilter, query]);
+    return matchCategory;
+  }), [projectFilter]);
 
   async function copyEmail() {
     try { await navigator.clipboard.writeText(portfolio.email); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }
@@ -61,19 +54,10 @@ export default function OverviewPage() {
   function jump(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     setMobileOpen(false);
-    setSearchOpen(false);
   }
 
   return <div className="site-shell" id="top">
-    <header className="topbar">
-      <div className="topbar-inner">
-        <button className="mobile-menu icon-button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={21}/></button>
-        <button className="brand" onClick={() => jump("top")} aria-label="Go to top"><span className="brand-mark" style={{width:46,height:36,padding:0,border:0,background:"transparent",color:"var(--text)",borderRadius:0,flexShrink:0}}><BrandLogo style={{width:"100%",height:"100%",display:"block"}} /></span><span className="brand-name">{portfolio.name}<small>DEVELOPER SPACE</small></span></button>
-        <div className="header-search"><Search size={17}/><input aria-label="Search projects" placeholder="Search Projects and Skills..." value={query} onChange={e => {setQuery(e.target.value);setSearchOpen(Boolean(e.target.value));}} onFocus={() => setSearchOpen(Boolean(query))}/><kbd>/</kbd>{searchOpen && <div className="search-results"><span className="eyebrow">SEARCH RESULTS</span>{filteredProjects.length ? filteredProjects.map(p => <button key={p.number} onClick={() => jump("projects")}><BriefcaseBusiness size={15}/>{p.title}<ArrowRight size={14}/></button>) : <p>No matching projects. Try a different keyword.</p>}</div>}</div>
-        <nav className="header-links" aria-label="Quick links"><Link href="/projects">Work</Link><Link href="/achievements">Achievements</Link></nav>
-        <div className="header-actions"><PortfolioAssistantButton /><button className="icon-button theme-button" title="Toggle theme" aria-label="Toggle theme" onClick={toggleTheme}>{theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}</button></div>
-      </div>
-    </header>
+    <SiteHeader onOpenMenu={() => setMobileOpen(true)} />
     {mobileOpen && <button type="button" className="drawer-shade" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
     <div className="layout layout--no-right">
       <SiteSidebar open={mobileOpen} onClose={() => setMobileOpen(false)} path="/" />
@@ -90,7 +74,7 @@ export default function OverviewPage() {
 
         <section className="content-panel panel" id="about"><Heading kicker="01 / PROFILE" title="A Little About Me"/><div className="about-copy"><p>{portfolio.summary}</p><p>I am seeking on-the-job training where I can contribute to real IT work while continuing to build my skills.</p></div><div className="three-stats"><div><strong>BSCS</strong><span>Academic Background</span></div><div><strong>Full-Stack</strong><span>Area of Interest</span></div><div><strong>Always</strong><span>Learning & Improving</span></div></div></section>
 
-        <section className="content-panel panel" id="projects"><Heading kicker="02 / SELECTED WORK" title="Projects & Work" right={<span className="section-count">{filteredProjects.length.toString().padStart(2,"0")} PROJECTS</span>}/><div className="filter-row"><div className="filter-buttons">{["All Work", "Development", "Academic"].map(filter => <button key={filter} className={projectFilter === filter ? "chosen" : ""} onClick={() => setProjectFilter(filter)}>{filter}</button>)}</div><span className="project-context">A record of things I&apos;ve worked on</span></div><div className="projects-list">{filteredProjects.map((p) => <article className="project-item" key={p.number}><ProjectArt type={p.type} number={p.number}/><div className="project-details"><div className="project-topline"><span>{p.category}</span><span>{p.number} / 0{portfolio.projects.length}</span></div><h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p><TechStack items={p.stack} /><Link href={`/projects/${p.slug}`} className="project-link">View Case Study<ArrowUpRight size={16}/></Link></div></article>)}{filteredProjects.length === 0 && <div className="empty-projects">No projects match this search. <button onClick={() => {setQuery("");setProjectFilter("All Work");}}>Clear Filters</button></div>}</div></section>
+        <section className="content-panel panel" id="projects"><Heading kicker="02 / SELECTED WORK" title="Projects & Work" right={<span className="section-count">{filteredProjects.length.toString().padStart(2,"0")} PROJECTS</span>}/><div className="filter-row"><div className="filter-buttons">{["All Work", "Development", "Academic"].map(filter => <button key={filter} className={projectFilter === filter ? "chosen" : ""} onClick={() => setProjectFilter(filter)}>{filter}</button>)}</div><span className="project-context">A record of things I&apos;ve worked on</span></div><div className="projects-list">{filteredProjects.map((p) => <article className="project-item" key={p.number}><ProjectArt type={p.type} number={p.number}/><div className="project-details"><div className="project-topline"><span>{p.category}</span><span>{p.number} / 0{portfolio.projects.length}</span></div><h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p><TechStack items={p.stack} /><Link href={`/projects/${p.slug}`} className="project-link">View Case Study<ArrowUpRight size={16}/></Link></div></article>)}{filteredProjects.length === 0 && <div className="empty-projects">No projects match this filter. <button onClick={() => {setProjectFilter("All Work");}}>Clear Filters</button></div>}</div></section>
 
         <section className="content-panel panel" id="skills"><Heading kicker="03 / WHAT I USE" title="Tools & Technologies"/><p className="section-description">Technologies and tools I use or am currently developing my skills in.</p><div className="skill-groups">{portfolio.skills.map(group => <div className="skill-group" key={group.category}><div className="skill-group-title"><Layers3 size={17}/><h3>{group.category}</h3></div><TechStack items={group.items} /></div>)}</div></section>
 

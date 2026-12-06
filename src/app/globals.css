@@ -680,3 +680,17 @@ html {
     background: var(--muted);
   }
 }
+
+/* Shared header: brand on the left, assistant and theme on the right. */
+.shared-topbar .header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.shared-topbar .brand { min-width: 0; }
+.shared-topbar { gap: 12px; }
+@media (max-width: 760px) {
+  .shared-topbar { gap: 8px; }
+  .shared-topbar .header-actions { gap: 4px; }
+}
+
+/* Dave Run uses the existing arcade modal and theme. */
+.dave-run-stage canvas { width: 100%; height: auto; aspect-ratio: 480 / 200; }
+.dave-run .arcade-scoreboard { width: 100%; }
+.dave-run-hint { color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; }

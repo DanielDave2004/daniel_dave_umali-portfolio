@@ -5,10 +5,24 @@ import { Play } from "lucide-react";
 import { PortfolioModal } from "@/components/portfolio-modal";
 import { RocketGame } from "@/components/rocket-game";
 import { SnakeGame } from "@/components/snake-game";
+import { DaveRun } from "@/components/dave-run";
 import { TetrisGame } from "@/components/tetris-game";
 import { games, type GameId } from "@/data/game";
 
 const art: Record<GameId, ReactNode> = {
+  "dave-run": (
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect width="160" height="100" fill="#111a25" />
+      <path d="M0 76H160" stroke="#89959f" strokeWidth="2" />
+      <path d="M108 76V53H116V76M120 76V44H128V76" fill="#79c866" />
+      <rect x="38" y="34" width="20" height="19" fill="#d6ab8a" />
+      <path d="M36 39V31H56V34H60V40H53V37H43V44H36Z" fill="#252a32" />
+      <rect x="53" y="43" width="3" height="3" fill="#151515" />
+      <path d="M39 53H57V67H39Z M39 67H46V76H35V72H39Z M50 67H57V72H63V76H50Z" fill="#505e70" />
+      <path d="M46 53H52V63H46Z" fill="#e6e6e6" />
+      <path d="M48 54H50V62H48Z" fill="#1b2029" />
+    </svg>
+  ),
   rocket: (
     <svg viewBox="0 0 160 100" aria-hidden="true">
       <rect x="0" y="0" width="160" height="100" fill="#111a25" />
@@ -73,6 +87,7 @@ export function GameArcade() {
       <PortfolioModal open={!!current} onClose={close} title={current?.title ?? "Game"} className="portfolio-modal-game">
         {current && (
           <GameFrame>
+            {current.id === "dave-run" && <DaveRun />}
             {current.id === "rocket" && <RocketGame />}
             {current.id === "snake" && <SnakeGame />}
             {current.id === "tetris" && <TetrisGame />}
