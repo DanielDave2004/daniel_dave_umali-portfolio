@@ -612,10 +612,19 @@
 }
 
 /* Bigger profile photo on the home profile card. */
-.avatar--large { width:132px; height:132px; }
-.profile-row .avatar { margin-top:-66px; }
+.avatar--large {
+  width: 156px;
+  height: 156px;
+}
+.profile-row .avatar--large {
+  margin-top: -90px;
+}
 @media (max-width: 760px) {
-  .profile-row .avatar { width:104px; height:104px; margin-top:-52px; }
+  .profile-row .avatar--large {
+    width: 116px;
+    height: 116px;
+    margin-top: -64px;
+  }
   /* Burger sits at the far right of the top bar; the drawer still opens from the left. */
   .topbar-inner .mobile-menu { order: 99; margin-left: 0; }
 }
