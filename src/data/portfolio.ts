@@ -42,7 +42,7 @@ export const portfolio = {
       challenges: [] as string[],
       results: [] as string[],
 
-      status: "Academic thesis",
+      status: "Academic Thesis",
       role: "Thesis Researcher, System Tester, and Technical Documenter",
       duration: "Jan – Nov 2026",
       highlights: [
@@ -73,7 +73,7 @@ export const portfolio = {
       challenges: [] as string[],
       results: [] as string[],
 
-      status: "In development",
+      status: "In Development",
       role: "Developer",
       duration: "Nov 2026 – Present",
       highlights: [
@@ -103,7 +103,7 @@ export const portfolio = {
       challenges: [] as string[],
       results: [] as string[],
 
-      status: "In development",
+      status: "In Development",
       role: "Developer",
       duration: "Nov 2026 – Present",
       highlights: [

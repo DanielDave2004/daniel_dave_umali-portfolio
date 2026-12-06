@@ -243,7 +243,7 @@ export function SnakeGame() {
         <div><span>PERSONAL BEST</span><strong>{String(best).padStart(3, "0")}</strong></div>
       </div>
       <div className="arcade-controls">
-        <button type="button" className="rocket-game-primary" onClick={() => { action(); focusStage(); }}>{phase === "over" ? <RotateCcw size={16}/> : phase === "playing" ? <Pause size={16}/> : <Play size={16}/>} {phase === "over" ? "Play again" : phase === "ready" ? "Start game" : phase === "paused" ? "Resume" : "Pause"}</button>
+        <button type="button" className="rocket-game-primary" onClick={() => { action(); focusStage(); }}>{phase === "over" ? <RotateCcw size={16}/> : phase === "playing" ? <Pause size={16}/> : <Play size={16}/>} {phase === "over" ? "Play Again" : phase === "ready" ? "Start Game" : phase === "paused" ? "Resume" : "Pause"}</button>
       </div>
       <div className="arcade-dpad" aria-label="On-screen controls">
         <span />{dpad(UP, "Up", <ArrowUp size={20}/>)}<span />

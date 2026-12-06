@@ -311,9 +311,9 @@ export function RocketGame() {
         <div><span>MISSION</span><strong>KEEP FLYING</strong></div>
       </div>
       <div className="rocket-game-controls">
-        <button type="button" className="rocket-game-primary" onClick={action}>{phase === "over" ? <RotateCcw size={16}/> : phase === "paused" ? <Play size={16}/> : <ArrowUp size={16}/>} {phase === "over" ? "Retry" : phase === "ready" ? "Start game" : phase === "paused" ? "Resume" : "Boost"}</button>
+        <button type="button" className="rocket-game-primary" onClick={action}>{phase === "over" ? <RotateCcw size={16}/> : phase === "paused" ? <Play size={16}/> : <ArrowUp size={16}/>} {phase === "over" ? "Retry" : phase === "ready" ? "Start Game" : phase === "paused" ? "Resume" : "Boost"}</button>
         <button type="button" className="rocket-game-secondary" onClick={pause} disabled={phase === "ready" || phase === "over"} aria-label={phase === "paused" ? "Resume game" : "Pause game"}>{phase === "paused" ? <Play size={16}/> : <Pause size={16}/>} <span>{phase === "paused" ? "Resume" : "Pause"}</span></button>
-        <button type="button" className="rocket-game-secondary" onClick={() => { const next = !soundRef.current; soundRef.current = next; setSound(next); }} aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? <Volume2 size={16}/> : <VolumeX size={16}/>} <span>{sound ? "Sound on" : "Sound off"}</span></button>
+        <button type="button" className="rocket-game-secondary" onClick={() => { const next = !soundRef.current; soundRef.current = next; setSound(next); }} aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? <Volume2 size={16}/> : <VolumeX size={16}/>} <span>{sound ? "Sound On" : "Sound Off"}</span></button>
       </div>
       <p className="rocket-game-hint"><strong>HOW TO PLAY:</strong> Press <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd>, or tap the game to boost. Fly through the gaps without hitting the towers or the ground. Press <kbd>P</kbd> to pause.</p>
     </div>

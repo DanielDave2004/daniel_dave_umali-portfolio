@@ -10,7 +10,7 @@ export default function ActivityPage() {
       eyebrow="BUILD LOG & GITHUB"
       description="My public GitHub contributions over the past year."
     >
-      <PageSection title="GitHub contributions" label="PUBLIC GITHUB ACTIVITY">
+      <PageSection title="GitHub Contributions" label="PUBLIC GITHUB ACTIVITY">
         <GithubContributions />
       </PageSection>
     </InnerShell>

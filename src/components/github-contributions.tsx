@@ -70,7 +70,7 @@ export function GithubContributions({ username = "DanielDave2004", compact = fal
   const calendar = useMemo(() => createCalendar(contributions), [contributions]);
 
   return (
-    <section className={`gh-contributions ${compact ? "gh-contributions--compact" : ""}`} aria-label="GitHub contributions">
+    <section className={`gh-contributions ${compact ? "gh-contributions--compact" : ""}`} aria-label="GitHub Contributions">
       <div className="gh-contributions__head">
         <h2>GitHub Contributions</h2>
         <a href={`https://github.com/${encodeURIComponent(username)}`} target="_blank" rel="noopener noreferrer">

@@ -10,7 +10,7 @@ type FormStatus = "idle" | "sending" | "success" | "error";
 
 export function ContactEmailModalButton({
   className = "button button-primary",
-  label = "Send an email",
+  label = "Send an Email",
 }: {
   className?: string;
   label?: string;
@@ -64,11 +64,11 @@ export function ContactEmailModalButton({
     <button type="button" className={className} onClick={() => { setStatus("idle"); setError(""); setOpen(true); }}>
       <Mail size={16} /> {label}
     </button>
-    <PortfolioModal open={open} onClose={close} title={`Send a message to ${portfolio.name}`} className="portfolio-modal-email">
+    <PortfolioModal open={open} onClose={close} title={`Send a Message to ${portfolio.name}`} className="portfolio-modal-email">
       <div className="contact-email-modal-content">
         {status === "success" ? (
           <div className="contact-email-success" role="status">
-            <h3>Message sent</h3>
+            <h3>Message Sent</h3>
             <p>Thank you for reaching out. Your message has been submitted successfully.</p>
             <button className="button button-primary" type="button" onClick={close}>Done</button>
           </div>
@@ -76,8 +76,8 @@ export function ContactEmailModalButton({
           <form className="contact-email-form" onSubmit={submit}>
             <p className="contact-email-intro">Send your message directly through this portfolio. All fields are required.</p>
             <div className="contact-email-row">
-              <label>Your name<input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" /></label>
-              <label>Your email<input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" /></label>
+              <label>Your Name<input name="name" required maxLength={100} autoComplete="name" placeholder="Your Name" /></label>
+              <label>Your Email<input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" /></label>
             </div>
             <label>Subject<input name="subject" required maxLength={160} placeholder="What is your message about?" /></label>
             <label>Message<textarea name="message" required minLength={10} maxLength={5000} rows={7} placeholder="Write your message here..." /></label>
@@ -86,7 +86,7 @@ export function ContactEmailModalButton({
             <div className="contact-email-footer">
               <span>Your email address is used only for replying to your message.</span>
               <button className="button button-primary" type="submit" disabled={status === "sending"}>
-                <Send size={16} /> {status === "sending" ? "Sending..." : "Send message"}
+                <Send size={16} /> {status === "sending" ? "Sending..." : "Send Message"}
               </button>
             </div>
           </form>

@@ -33,11 +33,11 @@ export function AchievementGallery() {
  },[active]);
  return <><div className="achievement-filter" role="group" aria-label="Filter achievements">{["All","Certification","Competition"].map(f=><button key={f} className={filter===f?"chosen":""} onClick={()=>setFilter(f)}>{f === "All" ? "All" : `${f}s`}</button>)}</div>
  <div className="achievement-grid">{entries.filter(e => filter === "All" || e.type === filter).map(item => <article className="achievement-card" key={item.id}>
-  <button className="achievement-image-trigger" style={{ "--cert": `url("${item.image}")` } as CSSProperties} onClick={()=>setActive(item)} aria-label={`View image for ${item.title}`}>
+  <button className="achievement-image-trigger" style={{ "--cert": `url("${item.image}")` } as CSSProperties} onClick={()=>setActive(item)} aria-label={`View Image for ${item.title}`}>
    <img src={item.image} alt={`${item.type} image for ${item.title}`} loading="lazy" />
-   <span className="achievement-zoom"><ImageIcon size={15}/> View image</span>
+   <span className="achievement-zoom"><ImageIcon size={15}/> View Image</span>
   </button>
-  <div className="achievement-card-body"><span className="eyebrow">{item.type === "Certification" ? <Award size={14}/> : <Trophy size={14}/>} {item.type}</span><h3>{item.title}</h3><p className="achievement-source">{item.source}</p><p>{item.description}</p><div className="achievement-meta"><span><CalendarDays size={14}/>{item.date}</span><span>{item.detail}</span></div>{item.url && <a href={item.url} target="_blank" rel="noopener noreferrer">Verify / learn more <ExternalLink size={14}/></a>}</div>
+  <div className="achievement-card-body"><span className="eyebrow">{item.type === "Certification" ? <Award size={14}/> : <Trophy size={14}/>} {item.type}</span><h3>{item.title}</h3><p className="achievement-source">{item.source}</p><p>{item.description}</p><div className="achievement-meta"><span><CalendarDays size={14}/>{item.date}</span><span>{item.detail}</span></div>{item.url && <a href={item.url} target="_blank" rel="noopener noreferrer">Verify / Learn More <ExternalLink size={14}/></a>}</div>
  </article>)}</div>
  {active && createPortal(<div className="achievement-modal-backdrop" onMouseDown={e => {if(e.target===e.currentTarget)setActive(null);}}><section className="achievement-modal" role="dialog" aria-modal="true" aria-label={active.title}>
   <div className="achievement-modal-header"><div><strong>{active.title}</strong><span>{active.type} · {active.date}</span></div><button ref={closeRef} onClick={()=>setActive(null)} className="icon-button" aria-label="Close image"><X size={22}/></button></div>

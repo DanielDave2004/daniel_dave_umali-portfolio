@@ -305,7 +305,7 @@ export function TetrisGame() {
         </div>
       </div>
       <div className="arcade-controls">
-        <button type="button" className="rocket-game-primary" onClick={() => { action(); focusStage(); }}>{phase === "over" ? <RotateCcw size={16}/> : phase === "playing" ? <Pause size={16}/> : <Play size={16}/>} {phase === "over" ? "Play again" : phase === "ready" ? "Start game" : phase === "paused" ? "Resume" : "Pause"}</button>
+        <button type="button" className="rocket-game-primary" onClick={() => { action(); focusStage(); }}>{phase === "over" ? <RotateCcw size={16}/> : phase === "playing" ? <Pause size={16}/> : <Play size={16}/>} {phase === "over" ? "Play Again" : phase === "ready" ? "Start Game" : phase === "paused" ? "Resume" : "Pause"}</button>
       </div>
       <div className="arcade-dpad arcade-dpad--five" aria-label="On-screen controls">
         {pad("Move left", <ArrowLeft size={20}/>, () => move(-1))}
