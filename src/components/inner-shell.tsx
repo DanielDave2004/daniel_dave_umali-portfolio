@@ -83,7 +83,7 @@ export function InnerShell({ children, title, description, eyebrow = "PORTFOLIO"
     {menuOpen && <button className="drawer-shade inner-shade" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     <div className="layout layout--no-right">
       <SiteSidebar open={menuOpen} onClose={() => setMenuOpen(false)} path={path} />
-      <main className="main-column inner-main"><div className="inner-page-heading panel"><div className="inner-heading-cover"><span>{eyebrow} / {title.toUpperCase()}</span><span>DEVELOPER SPACE</span></div><div className="inner-heading-body"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><div className="inner-breadcrumb"><Link href="/">Home</Link><span>/</span><strong>{title}</strong></div></div></div>{children}
+      <main className="main-column inner-main"><div className="inner-page-heading panel"><div className="inner-heading-cover" aria-hidden="true" /><div className="inner-heading-body"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><div className="inner-breadcrumb"><Link href="/">Home</Link><span>/</span><strong>{title}</strong></div></div></div>{children}
       <footer className="main-footer"><span>© {new Date().getFullYear()} {portfolio.name}</span><span>Next.js · TypeScript · CSS</span></footer></main>
     </div>
   </div>;

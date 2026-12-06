@@ -309,19 +309,18 @@
   .quick-stack .tech-logo.tech-stack-svg { transition: none; }
 }
 
-/* Compact section banners across Projects, About, Activity and other inner pages. */
+/* Decorative section banners on all inner pages. */
 .inner-page-heading .inner-heading-cover {
-  height: 48px;
-  min-height: 48px;
-  padding: 12px 20px;
-  align-items: center;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
 }
 
 @media (max-width: 760px) {
   .inner-page-heading .inner-heading-cover {
-    height: 44px;
-    min-height: 44px;
-    padding: 10px 14px;
+    height: 16px;
+    min-height: 16px;
+    padding: 0;
   }
 }
 
