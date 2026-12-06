@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useRef, useState, type FormEvent } from "react";
-import { MessageCircle, Send } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { BotMessageSquare, Sparkles, ArrowUp, RotateCcw } from "lucide-react";
 import { PortfolioModal } from "@/components/portfolio-modal";
 import "./portfolio-assistant.css";
 
@@ -17,6 +17,10 @@ export function PortfolioAssistantButton() {
   const busy = useRef(false);
   const close = useCallback(() => setOpen(false), []);
   const bottom = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) bottom.current?.scrollIntoView({ block: "nearest" });
+  }, [open, messages, pending]);
 
   async function ask(value: string) {
     const text = value.trim();
@@ -39,7 +43,6 @@ export function PortfolioAssistantButton() {
     } finally {
       busy.current = false;
       setPending(false);
-      requestAnimationFrame(() => bottom.current?.scrollIntoView({ block: "nearest" }));
     }
   }
 
@@ -50,13 +53,18 @@ export function PortfolioAssistantButton() {
 
   return (
     <>
-      <button type="button" className="icon-button assistant-trigger" title="Portfolio Assistant" aria-label="Open Portfolio Assistant" onClick={() => setOpen(true)}>
-        <MessageCircle size={19} />
+      <button type="button" className="icon-button assistant-trigger" title="AI Portfolio Assistant" aria-label="Open AI Portfolio Assistant" onClick={() => setOpen(true)}>
+        <BotMessageSquare size={20} />
       </button>
-      <PortfolioModal open={open} onClose={close} title="Portfolio Assistant" className="assistant-modal">
+      <PortfolioModal open={open} onClose={close} title="AI Portfolio Assistant" className="assistant-modal">
         <div className="assistant-chat">
+          <div className="assistant-context">
+            <span className="assistant-context-icon"><Sparkles size={18} /></span>
+            <div><strong>Explore my portfolio</strong><p>Education, skills, projects and experience</p></div>
+            <button type="button" className="assistant-reset" disabled={pending || !messages.length} title="Clear conversation" aria-label="Clear conversation" onClick={() => { setMessages([]); setQuestion(""); }}><RotateCcw size={16} /></button>
+          </div>
           <div className="assistant-messages" role="log" aria-live="polite" aria-label="Conversation">
-            <div className="assistant-bubble">Hi! Ask me about Daniel's education, projects, skills, or professional background.</div>
+            <div className="assistant-bubble assistant-bubble--assistant">Hi! Ask me about Daniel's education, projects, skills, or professional background.</div>
             {!messages.length && <div className="assistant-suggestions">{suggestions.map((item) => <button key={item} type="button" onClick={() => void ask(item)}>{item}</button>)}</div>}
             {messages.map((message, index) => (
               <div key={index} className={`assistant-bubble assistant-bubble--${message.role}`}>
@@ -64,14 +72,14 @@ export function PortfolioAssistantButton() {
                 {!!message.links?.length && <div className="assistant-links">{message.links.map((href) => <a key={href} href={href} target="_blank" rel="noreferrer">{labels[href] || (href.endsWith(".pdf") ? "Resume" : href.split("/").pop()?.replaceAll("-", " "))} ↗</a>)}</div>}
               </div>
             ))}
-            {pending && <div className="assistant-bubble">Looking through the portfolio…</div>}
+            {pending && <div className="assistant-bubble assistant-bubble--assistant" role="status">Looking through the portfolio…</div>}
             <div ref={bottom} />
           </div>
           <form className="assistant-form" onSubmit={submit}>
             <input aria-label="Ask about Daniel" placeholder="Ask about Daniel…" value={question} maxLength={500} onChange={(event) => setQuestion(event.target.value)} />
-            <button type="submit" disabled={pending || !question.trim()} aria-label="Send question"><Send size={17} /></button>
+            <button type="submit" disabled={pending || !question.trim()} aria-label="Send question"><ArrowUp size={19} /></button>
           </form>
-          <p className="assistant-note">Questions are sent to Google Gemini. Avoid sharing personal information. Answers use portfolio facts only; ask each question independently.</p>
+          <p className="assistant-note">Powered by Google Gemini · Portfolio facts only. Avoid sharing personal information. Ask each question independently.</p>
         </div>
       </PortfolioModal>
     </>

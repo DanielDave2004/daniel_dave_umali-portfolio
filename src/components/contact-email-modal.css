@@ -21,3 +21,9 @@
 .connect-email-button { width: 100%; border: 0; background: none; color: var(--text); display: flex; gap: 12px; padding: 12px 0; align-items: center; text-align: left; font: inherit; font-size: 12px; cursor: pointer; }
 .connect-email-button:hover { color: var(--sub); }
 @media (max-width: 600px) { .contact-email-row { grid-template-columns: 1fr; } .contact-email-modal-content { padding: 17px; } }
+
+.portfolio-modal-window.portfolio-modal-email {
+  width: min(640px, 100%);
+  height: auto;
+  max-height: 100%;
+}

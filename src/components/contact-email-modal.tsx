@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import "./contact-email-modal.css";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, ArrowUpRight } from "lucide-react";
 import { PortfolioModal } from "@/components/portfolio-modal";
 import { portfolio } from "@/data/portfolio";
 
@@ -11,9 +11,13 @@ type FormStatus = "idle" | "sending" | "success" | "error";
 export function ContactEmailModalButton({
   className = "button button-primary",
   label = "Send an Email",
+  onOpen,
+  sidebar = false,
 }: {
   className?: string;
   label?: string;
+  onOpen?: () => void;
+  sidebar?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -61,8 +65,9 @@ export function ContactEmailModalButton({
   }
 
   return <>
-    <button type="button" className={className} onClick={() => { setStatus("idle"); setError(""); setOpen(true); }}>
-      <Mail size={16} /> {label}
+    <button type="button" className={className} onClick={() => { setStatus("idle"); setError(""); setOpen(true); onOpen?.(); }}>
+      <Mail size={sidebar ? 18 : 16} /> {label}
+      {sidebar && <ArrowUpRight className="side-ext" size={14} />}
     </button>
     <PortfolioModal open={open} onClose={close} title={`Send a Message to ${portfolio.name}`} className="portfolio-modal-email">
       <div className="contact-email-modal-content">

@@ -1,5 +1,6 @@
 "use client";
 
+import { ContactEmailModalButton } from "@/components/contact-email-modal";
 import { PortfolioAssistantButton } from "@/components/portfolio-assistant";
 
 import { useState, type ReactNode } from "react";
@@ -41,11 +42,7 @@ export function SiteSidebar({ open, onClose, path }: { open: boolean; onClose: (
         LinkedIn
         <ArrowUpRight className="side-ext" size={14} />
       </a>
-      <a href={`mailto:${portfolio.email}`} onClick={onClose}>
-        <Mail size={18} />
-        Email
-        <ArrowUpRight className="side-ext" size={14} />
-      </a>
+      <ContactEmailModalButton className="side-email-button" label="Email" sidebar onOpen={onClose} />
     </nav>
     <div className="side-footer">{portfolio.availability}<p>© {new Date().getFullYear()} {portfolio.name}</p></div>
   </aside>
