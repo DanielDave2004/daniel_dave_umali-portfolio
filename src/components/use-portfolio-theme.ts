@@ -30,7 +30,9 @@ export function usePortfolioTheme() {
     // the off-canvas sidebar in some browsers.
     const smallScreen = window.matchMedia("(max-width: 760px)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (smallScreen || reducedMotion || !document.startViewTransition) {
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const constrainedDevice = (memory !== undefined && memory <= 4) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
+    if (smallScreen || reducedMotion || constrainedDevice || !document.startViewTransition) {
       applyTheme();
       return;
     }

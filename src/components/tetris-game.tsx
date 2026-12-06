@@ -234,6 +234,7 @@ export function TetrisGame() {
     const bctx = boardRef.current?.getContext("2d");
     const nctx = nextRef.current?.getContext("2d");
     if (!bctx || !nctx) return;
+    let lastPaint = -Infinity;
     const tick = (time: number) => {
       const g = gameRef.current;
       const dt = lastRef.current ? Math.min(100, time - lastRef.current) : 0;
@@ -246,8 +247,11 @@ export function TetrisGame() {
           else lockPiece();
         }
       }
-      drawBoard(bctx, gameRef.current);
-      drawNext(nctx, gameRef.current.next);
+      if (time - lastPaint >= 32) {
+        lastPaint = time;
+        drawBoard(bctx, gameRef.current);
+        drawNext(nctx, gameRef.current.next);
+      }
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);

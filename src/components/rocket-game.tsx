@@ -210,6 +210,7 @@ export function RocketGame() {
     const ctx = canvas?.getContext("2d", { alpha: false });
     if (!ctx) return;
     ctx.imageSmoothingEnabled = false;
+    let previousPhase: Phase | null = null;
     const tick = (now: number) => {
       const g = gameRef.current;
       const dt = lastFrameRef.current ? Math.min(0.033, (now - lastFrameRef.current) / 1000) : 0;
@@ -254,7 +255,8 @@ export function RocketGame() {
         for (const p of g.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }
         g.particles = g.particles.filter(p => p.life > 0);
       }
-      draw(ctx, g);
+      if (g.phase !== "paused" || g.phase !== previousPhase) draw(ctx, g);
+      previousPhase = g.phase;
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);

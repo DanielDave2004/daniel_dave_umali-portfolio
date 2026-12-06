@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./github-contributions.css";
 
 type Contribution = { date: string; count: number; level: number };
 type ApiResponse = { contributions?: Contribution[]; total?: Record<string, number> };
 type Props = { username?: string; compact?: boolean };
 type CalendarDay = Contribution | null;
+
+const recentContributions = new Map<string, { days: Contribution[]; expires: number }>();
+const CACHE_TTL = 5 * 60 * 1000;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -41,10 +44,32 @@ function createCalendar(days: Contribution[]) {
 
 /** Uses the original working API and contribution-count logic, changing presentation only. */
 export function GithubContributions({ username = "DanielDave2004", compact = false }: Props) {
+  const containerRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
   const [contributions, setContributions] = useState<Contribution[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !("IntersectionObserver" in window)) { setVisible(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "300px" });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const cached = recentContributions.get(username);
+    if (cached && cached.expires > Date.now()) {
+      setContributions(cached.days);
+      setStatus("ready");
+      return;
+    }
     const controller = new AbortController();
     setStatus("loading");
     fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`, {
@@ -56,6 +81,8 @@ export function GithubContributions({ username = "DanielDave2004", compact = fal
       })
       .then((data) => {
         if (!Array.isArray(data.contributions)) throw new Error("Unexpected response");
+        if (controller.signal.aborted) return;
+        recentContributions.set(username, { days: data.contributions, expires: Date.now() + CACHE_TTL });
         setContributions(data.contributions);
         setStatus("ready");
       })
@@ -64,13 +91,13 @@ export function GithubContributions({ username = "DanielDave2004", compact = fal
         setStatus("error");
       });
     return () => controller.abort();
-  }, [username]);
+  }, [username, visible]);
 
   const total = contributions.reduce((sum, day) => sum + day.count, 0);
   const calendar = useMemo(() => createCalendar(contributions), [contributions]);
 
   return (
-    <section className={`gh-contributions ${compact ? "gh-contributions--compact" : ""}`} aria-label="GitHub Contributions">
+    <section ref={containerRef} className={`gh-contributions ${compact ? "gh-contributions--compact" : ""}`} aria-label="GitHub Contributions">
       <div className="gh-contributions__head">
         <h2>GitHub Contributions</h2>
         <a href={`https://github.com/${encodeURIComponent(username)}`} target="_blank" rel="noopener noreferrer">

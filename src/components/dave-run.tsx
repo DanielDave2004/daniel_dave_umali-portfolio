@@ -118,12 +118,19 @@ export function DaveRun() {
     let frame = 0;
     let lastTime = 0;
     let lastScore = 0;
+    let lastPhase: Phase | null = null;
 
     function tick(time: number) {
       const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.035) : 0;
       lastTime = time;
       const run = runRef.current;
+      if (document.hidden) {
+        lastTime = 0;
+        frame = requestAnimationFrame(tick);
+        return;
+      }
       if (run.phase === "running") {
+        if (lastPhase !== "running") lastScore = 0;
         run.elapsed += dt;
         run.speed = Math.min(350, 190 + run.elapsed * 3);
         run.distance += run.speed * dt;
@@ -152,11 +159,17 @@ export function DaveRun() {
           }
         }
       }
-      draw(ctx!, run);
+      if (run.phase === "running" || run.phase !== lastPhase) draw(ctx!, run);
+      lastPhase = run.phase;
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const resetTime = () => { lastTime = 0; };
+    document.addEventListener("visibilitychange", resetTime);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", resetTime);
+    };
   }, []);
 
   return (

@@ -169,6 +169,7 @@ export function SnakeGame() {
     setBest(g.best);
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
+    let lastPaint = -Infinity;
     const tick = (time: number) => {
       const game = gameRef.current;
       const dt = lastRef.current ? Math.min(100, time - lastRef.current) : 0;
@@ -180,7 +181,10 @@ export function SnakeGame() {
           step();
         }
       }
-      draw(ctx, gameRef.current);
+      if (time - lastPaint >= 32) {
+        lastPaint = time;
+        draw(ctx, gameRef.current);
+      }
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);

@@ -21,7 +21,7 @@ function monogram(name: string) {
 }
 
 function Avatar({ size = "medium" }: { size?: "small" | "medium" | "large" }) {
-  return <span className={`avatar avatar--${size}`} aria-label={`Illustrative avatar for ${portfolio.name}`}><img className="portfolio-avatar-img" src={media.avatar} alt="" /></span>;
+  return <span className={`avatar avatar--${size}`} aria-label={`Illustrative avatar for ${portfolio.name}`}><img className="portfolio-avatar-img" src={media.avatar} alt="" decoding="async" fetchPriority={size === "large" ? "high" : "auto"} /></span>;
 }
 
 function Heading({ kicker, title, id, right }: { kicker: string; title: string; id?: string; right?: React.ReactNode }) {

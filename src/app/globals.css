@@ -693,3 +693,25 @@ html {
 .dave-run-stage canvas { width: 100%; height: auto; aspect-ratio: 480 / 200; }
 .dave-run .arcade-scoreboard { width: 100%; }
 .dave-run-hint { color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; }
+
+
+/* Keep deferred component feedback lightweight and out of the header layout. */
+.assistant-trigger { flex-shrink: 0; }
+.assistant-loading {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 50;
+  padding: 10px 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 12px;
+}
+.arcade-loading {
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+}

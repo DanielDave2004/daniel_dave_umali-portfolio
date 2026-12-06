@@ -22,29 +22,43 @@ export function CircleCursor() {
     let ringX = -100;
     let ringY = -100;
     let raf = 0;
+    let target: EventTarget | null = null;
+    let previousTarget: EventTarget | null = null;
 
     root.classList.add("has-circle-cursor");
 
     const render = () => {
-      ringX += (x - ringX) * 0.22;
-      ringY += (y - ringY) * 0.22;
+      raf = 0;
+      const settled = Math.abs(x - ringX) < 0.5 && Math.abs(y - ringY) < 0.5;
+      ringX = settled ? x : ringX + (x - ringX) * 0.22;
+      ringY = settled ? y : ringY + (y - ringY) * 0.22;
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      raf = window.requestAnimationFrame(render);
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      if (target !== previousTarget) {
+        const interactive = target instanceof Element && Boolean(target.closest('a, button, [role="button"], label, select'));
+        const typing = target instanceof Element && Boolean(target.closest('input, textarea, [contenteditable="true"]'));
+        ring.classList.toggle("cursor-active", interactive);
+        dot.classList.toggle("cursor-typing", typing);
+        ring.classList.toggle("cursor-typing", typing);
+        previousTarget = target;
+      }
+      if (!settled) raf = window.requestAnimationFrame(render);
     };
     const move = (event: MouseEvent) => {
       x = event.clientX;
       y = event.clientY;
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-      ring.classList.add("cursor-visible");
-      dot.classList.add("cursor-visible");
-      const target = event.target;
-      const interactive = target instanceof Element && Boolean(target.closest('a, button, [role="button"], label, select'));
-      const typing = target instanceof Element && Boolean(target.closest('input, textarea, [contenteditable="true"]'));
-      ring.classList.toggle("cursor-active", interactive);
-      dot.classList.toggle("cursor-typing", typing);
-      ring.classList.toggle("cursor-typing", typing);
+      target = event.target;
+      if (!ring.classList.contains("cursor-visible")) {
+        ringX = x;
+        ringY = y;
+        ring.classList.add("cursor-visible");
+        dot.classList.add("cursor-visible");
+      }
+      if (!raf) raf = window.requestAnimationFrame(render);
     };
     const leave = () => {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
       ring.classList.remove("cursor-visible");
       dot.classList.remove("cursor-visible");
     };
@@ -56,7 +70,6 @@ export function CircleCursor() {
     window.addEventListener("blur", leave);
     window.addEventListener("mousedown", down);
     window.addEventListener("mouseup", up);
-    raf = window.requestAnimationFrame(render);
     return () => {
       root.classList.remove("has-circle-cursor");
       window.cancelAnimationFrame(raf);

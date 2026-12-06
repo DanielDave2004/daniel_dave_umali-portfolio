@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Play } from "lucide-react";
 import { PortfolioModal } from "@/components/portfolio-modal";
-import { RocketGame } from "@/components/rocket-game";
-import { SnakeGame } from "@/components/snake-game";
-import { DaveRun } from "@/components/dave-run";
-import { TetrisGame } from "@/components/tetris-game";
+import dynamic from "next/dynamic";
 import { games, type GameId } from "@/data/game";
+
+const gameLoading = () => <p className="arcade-loading" role="status">Loading game…</p>;
+const RocketGame = dynamic(() => import("@/components/rocket-game").then(module => module.RocketGame), { ssr: false, loading: gameLoading });
+const SnakeGame = dynamic(() => import("@/components/snake-game").then(module => module.SnakeGame), { ssr: false, loading: gameLoading });
+const DaveRun = dynamic(() => import("@/components/dave-run").then(module => module.DaveRun), { ssr: false, loading: gameLoading });
+const TetrisGame = dynamic(() => import("@/components/tetris-game").then(module => module.TetrisGame), { ssr: false, loading: gameLoading });
 
 const art: Record<GameId, ReactNode> = {
   "dave-run": (
@@ -53,10 +56,21 @@ function GameFrame({ children }: { children: ReactNode }) {
   // The modal focuses its close button on open, where Space would close it instead of playing.
   // Move focus into the game once the modal has finished mounting.
   useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+    const focusStage = () => {
+      const stage = container.querySelector<HTMLElement>("[data-arcade-stage]");
+      if (!stage) return false;
+      stage.focus({ preventScroll: true });
+      return true;
+    };
+    const observer = new MutationObserver(() => {
+      if (focusStage()) observer.disconnect();
+    });
     const id = window.setTimeout(() => {
-      ref.current?.querySelector<HTMLElement>("[data-arcade-stage]")?.focus({ preventScroll: true });
+      if (!focusStage()) observer.observe(container, { childList: true, subtree: true });
     }, 30);
-    return () => window.clearTimeout(id);
+    return () => { window.clearTimeout(id); observer.disconnect(); };
   }, []);
   return <div className="game-modal-body" ref={ref}>{children}</div>;
 }

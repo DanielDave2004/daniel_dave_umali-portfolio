@@ -118,6 +118,7 @@ function LibraryIcon({ name }: { name: string }) {
       width={24}
       height={24}
       loading="lazy"
+      decoding="async"
       onError={() => setSourceIndex((index) => index + 1)}
     />
   );

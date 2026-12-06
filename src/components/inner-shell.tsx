@@ -29,7 +29,7 @@ export function SiteSidebar({ open, onClose, path }: { open: boolean; onClose: (
   <aside className={`left-sidebar ${open ? "left-sidebar--open" : ""}`}>
     <div className="mobile-drawer-head"><strong>Navigation</strong><button className="icon-button" onClick={() => onClose()} aria-label="Close navigation"><X size={19}/></button></div>
     <span className="side-label">MENU</span>
-    <nav className="side-nav" aria-label="Main navigation">{navigation.map(({href,title,icon: Icon}) => <Link key={href} href={href} onClick={() => onClose()} className={href === "/" ? (path === href ? "selected" : "") : (path === href || path.startsWith(`${href}/`) ? "selected" : "")}><Icon size={18}/><span>{title}</span></Link>)}</nav>
+    <nav className="side-nav" aria-label="Main navigation">{navigation.map(({href,title,icon: Icon}) => <Link key={href} href={href} prefetch={false} onClick={() => onClose()} className={href === "/" ? (path === href ? "selected" : "") : (path === href || path.startsWith(`${href}/`) ? "selected" : "")}><Icon size={18}/><span>{title}</span></Link>)}</nav>
     <div className="side-divider"/><span className="side-label">CONNECT</span>
     <nav className="side-nav side-nav--secondary" aria-label="Connect">
       <a href={portfolio.github} target="_blank" rel="noreferrer">
