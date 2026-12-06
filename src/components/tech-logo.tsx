@@ -1,7 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Bug, ClipboardCheck, FileText, MessageSquare, Network, type LucideIcon } from "lucide-react";
+import { useState } from "react";
+import {
+  Bug,
+  ClipboardCheck,
+  Code2,
+  FileText,
+  FlaskConical,
+  MessageSquare,
+  Network,
+  Plug,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 
 /**
  * Library-hosted SVGs only. No local /stack/*.svg, inline custom art, or data URLs.
@@ -39,6 +50,15 @@ const simpleIcons: Record<string, string> = {
   Blogger: "blogger",
   Gemini: "googlegemini",
   "Gemini API": "googlegemini",
+  "Google Gemini API": "googlegemini",
+  "TanStack Query": "reactquery",
+  "Cloudflare Workers AI": "cloudflareworkers",
+  "React Native": "react",
+  Express: "express",
+  Expo: "expo",
+  "Socket.IO": "socketdotio",
+  OpenCV: "opencv",
+  MediaPipe: "mediapipe",
 };
 
 /** Skills with no brand logo get a clean line icon instead of a blank tile. */
@@ -47,7 +67,11 @@ const genericIcons: Record<string, LucideIcon> = {
   "Prompt Engineering": MessageSquare,
   "Manual Testing": ClipboardCheck,
   Debugging: Bug,
-  "Thesis / System Documentation": FileText,
+  "Unit Testing": FlaskConical,
+  "Integration Testing": Workflow,
+  "API Testing": Plug,
+  "Technical Documentation": FileText,
+  "System Documentation": FileText,
 };
 
 const simple = (slug: string, major = 16) =>
@@ -76,20 +100,18 @@ function iconSources(name: string): string[] {
   }
 }
 
-function LibraryIcon({ name, onExhausted }: { name: string; onExhausted?: () => void }) {
+function LibraryIcon({ name }: { name: string }) {
   const [sourceIndex, setSourceIndex] = useState(0);
-  useEffect(() => setSourceIndex(0), [name]);
-  const sources = iconSources(name);
-  const src = sources[sourceIndex];
+  const src = iconSources(name)[sourceIndex];
 
-  useEffect(() => {
-    if (!src && sources.length > 0) onExhausted?.();
-  }, [src, sources.length, onExhausted]);
+  if (!src) {
+    const FallbackIcon = genericIcons[name] ?? Code2;
+    return <FallbackIcon size={18} strokeWidth={1.8} aria-hidden="true" />;
+  }
 
-  if (!src) return null;
   return (
     <img
-      key={`${name}-${sourceIndex}`}
+      key={src}
       className="tech-logo tech-stack-svg"
       src={src}
       alt=""
@@ -101,49 +123,23 @@ function LibraryIcon({ name, onExhausted }: { name: string; onExhausted?: () => 
   );
 }
 
-export function TechLogo({ name }: { name: string }) {
-  const sources = iconSources(name);
-  if (sources.length === 0) {
-    return <span className="tech-logo-fallback" aria-hidden="true">{name.slice(0, 2).toUpperCase()}</span>;
-  }
-  return <LibraryIcon name={name} />;
-}
-
 export function TechItem({ name }: { name: string }) {
-  const sources = iconSources(name);
-  const [index, setIndex] = useState(0);
-  useEffect(() => setIndex(0), [name]);
-  const src = sources[index];
-
-  const Generic = genericIcons[name];
-  if (!src && Generic) {
-    return (
-      <span className="tech-item">
-        <span className="tech-icon-wrap"><Generic size={18} strokeWidth={1.8} aria-hidden="true" /></span>
-        <span className="tech-item__label">{name}</span>
-      </span>
-    );
-  }
-
-  if (!src) {
-    return <span className="tech-item tech-item--text-only"><span className="tech-item__label">{name}</span></span>;
-  }
-
   return (
     <span className="tech-item">
-      <span className="tech-icon-wrap">
-        <img
-          key={`${name}-${index}`}
-          className="tech-logo tech-stack-svg"
-          src={src}
-          alt=""
-          width={24}
-          height={24}
-          loading="lazy"
-          onError={() => setIndex((value) => value + 1)}
-        />
+      <span className="tech-icon-wrap" aria-hidden="true">
+        <LibraryIcon key={name} name={name} />
       </span>
       <span className="tech-item__label">{name}</span>
     </span>
+  );
+}
+
+export function TechStack({ items }: { items: readonly string[] }) {
+  return (
+    <div className="tech-grid">
+      {items.map((name) => (
+        <TechItem key={name} name={name} />
+      ))}
+    </div>
   );
 }

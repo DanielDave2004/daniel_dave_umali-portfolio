@@ -1,6 +1,6 @@
 import { Layers3 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { TechItem } from "@/components/tech-logo";
+import { TechStack } from "@/components/tech-logo";
 import { InnerShell, PageSection } from "@/components/inner-shell";
 export const metadata = { title: "Tech Stack | Daniel Dave M. Umali" };
 export default function SkillsPage() {
@@ -9,7 +9,7 @@ export default function SkillsPage() {
       <div className="inner-skills">{portfolio.skills.map(group =>
         <div className="inner-skill-card" key={group.category}>
           <div className="skill-group-title"><Layers3 size={18}/><h3>{group.category}</h3></div>
-          <div className="tech-grid">{group.items.map(item => <TechItem key={item} name={item}/>)}</div>
+          <TechStack items={group.items} />
         </div>)}</div>
     </PageSection>
   </InnerShell>;

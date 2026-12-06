@@ -1,4 +1,5 @@
 import { ProjectImageGallery } from "@/components/project-image-gallery";
+import { TechStack } from "@/components/tech-logo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, CalendarDays, Code2, UserRound } from "lucide-react";
@@ -13,7 +14,9 @@ export default async function ProjectDetail({params}:{params:Promise<{slug:strin
   <PageSection title="Project Screenshots" label="IMAGE GALLERY"><ProjectImageGallery title={p.title} images={p.gallery} isExample={p.imagesAreExamples}/></PageSection>
   <PageSection title="Project Overview" label="THE WORK"><p className="inner-body-text">{p.description}</p><div className="case-facts"><div><CalendarDays size={17}/><span>Timeline</span><strong>{p.duration}</strong></div><div><UserRound size={17}/><span>My Role</span><strong>{p.role}</strong></div><div><CheckCircle2 size={17}/><span>Status</span><strong>{p.status}</strong></div></div></PageSection>
   <PageSection title="Key Contributions" label="HIGHLIGHTS"><ul className="clean-points">{p.highlights.map(h=><li key={h}><CheckCircle2 size={17}/>{h}</li>)}</ul></PageSection>
-  <PageSection title="Technologies & Methods" label="TOOLS"><div className="tag-list tag-list--skills">{p.stack.map(t=><span key={t}>{t}</span>)}</div></PageSection>
+  <PageSection title="Technologies & Methods" label="TOOLS">
+    <TechStack items={p.stack} />
+  </PageSection>
   {(p.challenges.length > 0 || p.results.length > 0) && <PageSection title="Challenges & Outcomes" label="REFLECTION">{p.challenges.map(t=><p key={t} className="inner-body-text">Challenge: {t}</p>)}{p.results.map(t=><p key={t} className="inner-body-text">Outcome: {t}</p>)}</PageSection>}
   {(p.githubUrl || p.liveUrl || p.documentationUrl) && <div className="portfolio-modal-actions project-resource-links">{p.githubUrl&&<a href={p.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>}{p.liveUrl&&<a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live Demo</a>}{p.documentationUrl&&<a href={p.documentationUrl} target="_blank" rel="noopener noreferrer">Documentation</a>}</div>}
   <div className="back-strip"><Link href="/projects"><ArrowLeft size={16}/> All Projects</Link><Link href="/contact">Discuss This Project <ArrowUpRight size={16}/></Link></div>
