@@ -28,7 +28,23 @@ export function SiteSidebar({ open, onClose, path }: { open: boolean; onClose: (
     <span className="side-label">MENU</span>
     <nav className="side-nav" aria-label="Main navigation">{navigation.map(({href,title,icon: Icon}) => <Link key={href} href={href} onClick={() => onClose()} className={href === "/" ? (path === href ? "selected" : "") : (path === href || path.startsWith(`${href}/`) ? "selected" : "")}><Icon size={18}/><span>{title}</span></Link>)}</nav>
     <div className="side-divider"/><span className="side-label">CONNECT</span>
-    <nav className="side-nav side-nav--secondary"><a href={portfolio.github} target="_blank" rel="noreferrer"><Github size={18}/>GitHub<ArrowUpRight className="side-ext" size={14}/></a><a href={portfolio.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/>LinkedIn<ArrowUpRight className="side-ext" size={14}/></a></nav>
+    <nav className="side-nav side-nav--secondary" aria-label="Connect">
+      <a href={portfolio.github} target="_blank" rel="noreferrer">
+        <Github size={18} />
+        GitHub
+        <ArrowUpRight className="side-ext" size={14} />
+      </a>
+      <a href={portfolio.linkedin} target="_blank" rel="noreferrer">
+        <Linkedin size={18} />
+        LinkedIn
+        <ArrowUpRight className="side-ext" size={14} />
+      </a>
+      <a href={`mailto:${portfolio.email}`} onClick={onClose}>
+        <Mail size={18} />
+        Email
+        <ArrowUpRight className="side-ext" size={14} />
+      </a>
+    </nav>
     <div className="side-footer">{portfolio.availability}<p>© {new Date().getFullYear()} {portfolio.name}</p></div>
   </aside>
   );
