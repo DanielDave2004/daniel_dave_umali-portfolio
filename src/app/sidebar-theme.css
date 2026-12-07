@@ -376,7 +376,7 @@
   }
 
   .site-shell .shared-topbar .brand {
-    flex: 1 1 0;
+    flex: none;
     min-width: 0;
   }
 
@@ -545,9 +545,9 @@
   }
 
   .profile-card .profile-row {
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: end;
+    flex-wrap: nowrap;
+    gap: 12px;
   }
 
   .profile-card .profile-row .avatar--large {
@@ -780,13 +780,12 @@
   }
 
   .profile-card .profile-buttons {
-    flex: 1 1 100%;
     justify-content: flex-start;
     padding-top: 0;
   }
 
   .profile-card .profile-buttons .button {
-    flex: 1 1 0;
+    flex: none;
   }
 
   .three-stats {
@@ -809,5 +808,153 @@
 @media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
   .site-shell .layout > .left-sidebar {
     transition: none;
+  }
+}
+
+/* Keep the profile actions beside the portrait at every viewport width. */
+.site-shell .profile-card .profile-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: end;
+  justify-content: start;
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.site-shell .profile-card .profile-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0 0 4px;
+  min-width: 0;
+  gap: 8px;
+}
+
+.site-shell .profile-card .profile-buttons .button {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.site-shell .profile-card .profile-info,
+.site-shell .profile-card .profile-intro {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .site-shell .layout.layout--no-right {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .site-shell .shared-topbar .brand-name {
+    overflow-wrap: normal;
+  }
+
+  .site-shell .shared-topbar .brand-mark {
+    flex-shrink: 0;
+  }
+
+  .site-shell .layout > .left-sidebar {
+    margin-left: 0;
+    padding-left: 12px !important;
+  }
+}
+
+/* Stack project content sooner, before narrow two-column cards become cramped. */
+@media (max-width: 850px) {
+  .site-shell .project-item,
+  .site-shell .directory-project {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .site-shell .project-item > a:first-child,
+  .site-shell .directory-project-preview {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-shell .project-cover-image,
+  .site-shell .directory-project-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-shell .profile-card .profile-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-self: start;
+    width: min(100%, 190px);
+    gap: 6px;
+    padding-bottom: 0;
+  }
+
+  .site-shell .profile-card .profile-buttons .button {
+    width: 100%;
+    min-height: 36px;
+    height: auto;
+    padding: 7px 9px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .site-shell .profile-card .profile-row .avatar--large {
+    width: clamp(88px, 25vw, 116px);
+    height: clamp(88px, 25vw, 116px);
+    margin-top: -38px;
+  }
+
+  .site-shell .section-heading > div,
+  .site-shell .education-card > div,
+  .site-shell .feed-intro > div:nth-child(2) {
+    min-width: 0;
+  }
+
+  .site-shell .meta-line {
+    align-items: flex-start;
+    gap: 8px 12px;
+  }
+
+  .site-shell .meta-line > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-shell .shared-topbar .brand-name {
+    font-size: 10px;
+  }
+
+  .site-shell .shared-topbar .brand-name small {
+    font-size: 7px;
+    letter-spacing: 0.3px;
+  }
+
+  .site-shell .shared-topbar .icon-button {
+    width: 34px;
+    height: 40px;
+  }
+
+  .site-shell .profile-card .profile-row {
+    gap: 8px;
+  }
+
+  .site-shell .profile-card .profile-buttons .button {
+    padding-inline: 6px;
+    font-size: 10px;
   }
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      `${portfolio.name} | ${portfolio.role}`,
+      "Daniel Dave Umali | Computer Science Student | Full-Stack Developer",
     template: "%s",
   },
   description: portfolio.intro,
@@ -20,13 +20,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: portfolio.name,
-    title: `${portfolio.name} | ${portfolio.role}`,
+    title:
+      "Daniel Dave Umali | Computer Science Student | Full-Stack Developer",
     description: portfolio.intro,
     images: [{ url: "/images/danieldaveumali.jpg" }],
   },
   twitter: {
     card: "summary",
-    title: `${portfolio.name} | ${portfolio.role}`,
+    title:
+      "Daniel Dave Umali | Computer Science Student | Full-Stack Developer",
     description: portfolio.intro,
   },
 };
