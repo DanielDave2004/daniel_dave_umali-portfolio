@@ -75,9 +75,17 @@ export const portfolio = {
     },
     {
       slug: "idframe-studio",
-      coverImage: "/projects/project-demo-2.jpg", // Replace with a real screenshot
-      gallery: ["/projects/project-demo-1.jpg", "/projects/project-demo-2.jpg"], // Replace with real screenshots
-      imagesAreExamples: true,
+      coverImage: "/projects/idframe/showcase.png",
+      gallery: [
+        "/projects/idframe/1.png",
+        "/projects/idframe/2.png",
+        "/projects/idframe/3.png",
+        "/projects/idframe/4.png",
+        "/projects/idframe/5.png",
+        "/projects/idframe/6.png",
+        "/projects/idframe/7.png",
+      ],
+      imagesAreExamples: false,
       githubUrl: "https://github.com/DanielDave2004/idframe-studio",
       liveUrl: "https://idframe-studio-web.pages.dev",
       documentationUrl: "",
@@ -114,9 +122,17 @@ export const portfolio = {
     },
     {
       slug: "knovara",
-      coverImage: "/projects/project-demo-1.jpg", // Replace with a real screenshot
-      gallery: ["/projects/project-demo-1.jpg", "/projects/project-demo-2.jpg"], // Replace with real screenshots
-      imagesAreExamples: true,
+      coverImage: "/projects/knovara/showcase.png",
+      gallery: [
+        "/projects/knovara/1.png",
+        "/projects/knovara/2.png",
+        "/projects/knovara/3.png",
+        "/projects/knovara/4.png",
+        "/projects/knovara/5.png",
+        "/projects/knovara/6.png",
+        "/projects/knovara/7.png",
+      ],
+      imagesAreExamples: false,
       githubUrl: "https://github.com/DanielDave2004/knovara",
       liveUrl: "https://knovara-web.vercel.app",
       documentationUrl: "",
