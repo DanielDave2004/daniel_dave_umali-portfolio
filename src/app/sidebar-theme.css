@@ -38,20 +38,11 @@
   pointer-events: none;
   z-index: 0;
 }
-.site-shell .layout {
-  position: relative;
-}
-.site-shell .layout > * {
-  position: relative;
-  z-index: 1;
-}
-.site-shell .layout > .left-sidebar {
-  position: sticky;
-}
+.site-shell .layout { position: relative; }
+.site-shell .layout > * { position: relative; z-index: 1; }
+.site-shell .layout > .left-sidebar { position: sticky; }
 @media (max-width: 1190px) and (min-width: 761px) {
-  .site-shell::before {
-    width: calc((100vw - min(100vw, 1512px)) / 2 + 232px);
-  }
+  .site-shell::before { width: calc((100vw - min(100vw, 1512px)) / 2 + 232px); }
 }
 /* Color the entire sidebar area rather than each section. */
 .site-shell .layout > .left-sidebar {
@@ -122,17 +113,11 @@
   border-radius: 2px;
   background: var(--dashboard-side-active-ink) !important;
 }
-.site-shell .left-sidebar .side-nav .active-indicator {
-  display: none !important;
-}
-.site-shell .left-sidebar .side-nav .side-ext {
-  margin-left: auto;
-}
+.site-shell .left-sidebar .side-nav .active-indicator { display: none !important; }
+.site-shell .left-sidebar .side-nav .side-ext { margin-left: auto; }
 
 @media (max-width: 760px) {
-  .site-shell::before {
-    display: none;
-  }
+  .site-shell::before { display: none; }
   .site-shell .layout > .left-sidebar {
     position: fixed;
     background: var(--dashboard-side-bg) !important;
@@ -145,12 +130,8 @@
     padding: 20px 15px !important;
     border-radius: 0 !important;
   }
-  .site-shell .left-sidebar .mobile-drawer-head {
-    color: var(--dashboard-side-text);
-  }
-  .site-shell .left-sidebar .mobile-drawer-head .icon-button {
-    color: var(--dashboard-side-text);
-  }
+  .site-shell .left-sidebar .mobile-drawer-head { color: var(--dashboard-side-text); }
+  .site-shell .left-sidebar .mobile-drawer-head .icon-button { color: var(--dashboard-side-text); }
 }
 
 /* Keep the full-width background in sync with light/dark mode. */
@@ -158,23 +139,16 @@
 .site-shell .layout > .left-sidebar,
 .site-shell .left-sidebar .side-nav a,
 .site-shell .left-sidebar .side-nav button {
-  transition:
-    background-color 220ms ease,
-    color 220ms ease,
-    border-color 220ms ease;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 @media (max-width: 760px) {
-  .site-shell .layout > .left-sidebar {
-    background: var(--dashboard-side-bg) !important;
-  }
+  .site-shell .layout > .left-sidebar { background: var(--dashboard-side-bg) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-shell::before,
   .site-shell .layout > .left-sidebar,
   .site-shell .left-sidebar .side-nav a,
-  .site-shell .left-sidebar .side-nav button {
-    transition: none;
-  }
+  .site-shell .left-sidebar .side-nav button { transition: none; }
 }
 
 /* Align sidebar headings, icons and link titles closer to the far-left edge. */
@@ -241,9 +215,8 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.site-shell .profile-tabs a:hover {
-  border-bottom-color: var(--text);
-}
+.site-shell .profile-tabs a:hover { border-bottom-color: var(--text); }
+
 
 /* Trim the sidebar's right gutter so the scrollbar sits flush without extra blank space. */
 .site-shell .layout > .left-sidebar {
@@ -343,14 +316,10 @@
 
 /* No duplicate profile intro: let MENU start just below the site header. */
 @media (min-width: 761px) {
-  .site-shell .layout > .left-sidebar {
-    padding-top: 12px !important;
-  }
+  .site-shell .layout > .left-sidebar { padding-top: 12px !important; }
 }
 @media (max-width: 760px) {
-  .site-shell .layout > .left-sidebar {
-    padding-top: 16px !important;
-  }
+  .site-shell .layout > .left-sidebar { padding-top: 16px !important; }
 }
 
 /* Responsive layout: preserve the full desktop composition, then adapt to the
@@ -419,9 +388,7 @@
     overscroll-behavior: contain;
     transform: translateX(-105%);
     visibility: hidden;
-    transition:
-      transform 200ms ease,
-      visibility 200ms;
+    transition: transform 200ms ease, visibility 200ms;
   }
 
   .site-shell .layout > .left-sidebar.left-sidebar--open {
@@ -811,6 +778,7 @@
   }
 }
 
+
 /* Keep the profile actions beside the portrait at every viewport width. */
 .site-shell .profile-card .profile-row {
   display: grid;
@@ -824,9 +792,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
   margin: 0;
-  padding: 0 0 4px;
+  padding: 0;
   min-width: 0;
   gap: 8px;
 }
@@ -894,9 +862,10 @@
 @media (max-width: 600px) {
   .site-shell .profile-card .profile-buttons {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-self: start;
-    width: min(100%, 190px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-self: end;
+    width: 100%;
+    max-width: 270px;
     gap: 6px;
     padding-bottom: 0;
   }
@@ -956,5 +925,38 @@
   .site-shell .profile-card .profile-buttons .button {
     padding-inline: 6px;
     font-size: 10px;
+  }
+}
+
+/* Keep both profile actions side by side on narrow phones. */
+@media (max-width: 600px) {
+  .site-shell .profile-card .profile-row {
+    gap: 8px;
+  }
+
+  .site-shell .profile-card .profile-buttons .button {
+    min-height: 40px;
+    height: 100%;
+    padding: 6px 4px;
+    font-size: clamp(10px, 2.8vw, 11px);
+    gap: 4px;
+    white-space: normal;
+  }
+
+  .site-shell .profile-card .profile-buttons .button svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  .site-shell .profile-card .profile-row .avatar--large {
+    width: clamp(70px, 22vw, 116px);
+    height: clamp(70px, 22vw, 116px);
+  }
+}
+
+@media (max-width: 390px) {
+  .site-shell .profile-card .profile-buttons .button svg {
+    display: none;
   }
 }
