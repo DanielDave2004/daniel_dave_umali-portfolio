@@ -25,7 +25,7 @@ export const portfolio = {
     { category: "Programming Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "PHP", "C#", "C++", "Dart"] },
     { category: "Frontend Development", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Bootstrap", "Vite", "TanStack Query"] },
     { category: "Backend & API", items: ["Node.js", "Express.js", "FastAPI", "REST APIs"] },
-    { category: "Mobile Development", items: ["Flutter"] },
+    { category: "Mobile Development", items: ["Flutter", "React Native", "Expo"] },
     { category: "Cloud & Deployment", items: ["Cloudflare Workers", "Vercel", "Netlify", "Render"] },
     { category: "Databases & BaaS", items: ["MySQL", "PostgreSQL", "Supabase"] },
     { category: "Developer Tools & Platforms", items: ["Git", "GitHub", "VS Code", "WordPress", "Blogger"] },
