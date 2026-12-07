@@ -56,7 +56,15 @@ export default function OverviewPage() {
       <SiteSidebar open={mobileOpen} onClose={() => setMobileOpen(false)} path="/" />
       <main className="main-column" id="overview">
         <div className="profile-card panel">
-          <div className="cover-art" style={{backgroundImage:`linear-gradient(90deg,rgba(10,10,10,.25),rgba(10,10,10,.08)),url(${media.cover})`,backgroundSize:"cover",backgroundPosition:"center"}}><span className="cover-kicker">DESIGN / DEVELOPMENT / IDEAS</span><div className="cover-graphic"><span className="cover-circle cover-circle-one"/><span className="cover-circle cover-circle-two"/><span className="cover-circle cover-circle-three"/></div><span className="cover-right">PORTFOLIO<br/>{year}</span></div>
+          <div
+            className="cover-art"
+            style={{
+              backgroundImage: `url(${media.cover})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+            }}
+          />
           <div className="profile-content"><div className="profile-row"><Avatar size="large"/><div className="profile-buttons"><ContactEmailModalButton label="Get in Touch" /><ResumeModalButton/></div></div>
           <div className="profile-info"><div className="name-line"><h1>{portfolio.name}</h1></div><p className="profile-role">{portfolio.role}</p><p className="profile-intro">{portfolio.intro}</p><div className="meta-line"><span><MapPin size={15}/>{portfolio.location}</span><span><span className="status-dot"/>{portfolio.availability}</span></div></div></div>
         </div>
