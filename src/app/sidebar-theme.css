@@ -960,3 +960,193 @@
     display: none;
   }
 }
+
+/* Restore compact mobile proportions without changing the desktop layout. */
+@media (min-width: 1025px) {
+  .site-shell .profile-card .profile-row .avatar--large {
+    width: 166px;
+    height: 166px;
+    margin-top: -96px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-shell .topbar {
+    height: 59px;
+  }
+
+  .site-shell .shared-topbar {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+
+  .site-shell .shared-topbar .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .site-shell .shared-topbar .brand-name {
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-shell .shared-topbar .brand-name small {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    margin-top: 3px;
+  }
+
+  .site-shell .shared-topbar .header-actions {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .site-shell .shared-topbar .icon-button {
+    width: 32px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .site-shell .shared-topbar .icon-button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .site-shell .profile-card .profile-row .avatar--large {
+    width: clamp(106px, 29vw, 132px);
+    height: clamp(106px, 29vw, 132px);
+    margin-top: -48px;
+  }
+
+  /* Keep the text in the DOM for accessible button names. */
+  .site-shell .profile-card .profile-buttons {
+    display: flex;
+    flex-wrap: nowrap;
+    width: auto;
+    max-width: none;
+    justify-content: flex-end;
+    justify-self: end;
+    gap: 8px;
+  }
+
+  .site-shell .profile-card .profile-buttons .button {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+    white-space: nowrap;
+  }
+
+  .site-shell .profile-card .profile-buttons .button svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+
+  .site-shell .inner-heading-body h1 {
+    font-size: clamp(18px, 5vw, 23px);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    overflow-wrap: break-word;
+  }
+
+  .site-shell .inner-heading-body > p,
+  .site-shell .inner-body-text,
+  .site-shell .about-copy p {
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  .site-shell .inner-breadcrumb {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    overflow-wrap: normal;
+  }
+
+  .site-shell .inner-breadcrumb > a,
+  .site-shell .inner-breadcrumb > span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .site-shell .inner-breadcrumb > strong {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .site-shell .three-stats,
+  .site-shell .case-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .site-shell .three-stats > div,
+  .site-shell .case-facts > div {
+    min-width: 0;
+    border: 0;
+    border-right: 1px solid var(--line);
+    padding: 0 6px 0 0;
+    overflow-wrap: break-word;
+  }
+
+  .site-shell .three-stats > div:last-child,
+  .site-shell .case-facts > div:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .site-shell .three-stats strong {
+    font-size: 13px;
+    letter-spacing: -0.3px;
+  }
+
+  .site-shell .three-stats span,
+  .site-shell .case-facts span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .site-shell .case-facts > div {
+    gap: 6px;
+  }
+
+  .site-shell .case-facts strong {
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  .site-shell .filter-buttons {
+    gap: 6px;
+  }
+
+  .site-shell .filter-buttons button {
+    min-height: 34px;
+    padding: 7px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-shell .shared-topbar {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .site-shell .shared-topbar .brand-name {
+    font-size: 10px;
+  }
+}
