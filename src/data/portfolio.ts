@@ -37,8 +37,16 @@ export const portfolio = {
     {
       slug: "greenway-smart-waste-management",
       coverImage: "/projects/greenway-thumbnail.png",
-      gallery: ["/projects/project-demo-1.jpg", "/projects/project-demo-2.jpg"], // Replace with real screenshots
-      imagesAreExamples: true,
+      gallery: [
+        "/projects/greenway1.png",
+        "/projects/greenway2.png",
+        "/projects/greenway3.png",
+        "/projects/greenway4.png",
+        "/projects/greenway5.png",
+        "/projects/greenway6.jpg",
+        "/projects/greenway7.jpg",
+      ],
+      imagesAreExamples: false,
       githubUrl: "https://github.com/jztn-zw/Greenway-Candelaria",
       liveUrl: "https://greenway-candelaria.vercel.app",
       documentationUrl: "",
