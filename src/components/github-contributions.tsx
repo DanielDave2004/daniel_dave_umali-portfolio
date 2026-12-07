@@ -101,7 +101,7 @@ export function GithubContributions({ username = "DanielDave2004", compact = fal
       <div className="gh-contributions__head">
         <h2>GitHub Contributions</h2>
         <a href={`https://github.com/${encodeURIComponent(username)}`} target="_blank" rel="noopener noreferrer">
-          View profile ↗
+          {username} ↗
         </a>
       </div>
 
