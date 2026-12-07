@@ -9,8 +9,8 @@ import { SiteHeader, SiteSidebar } from "@/components/inner-shell";
 import { useMemo, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Check,
-  Copy, GraduationCap,
-  MapPin, Layers3, CalendarDays, } from "lucide-react";
+  Copy, FileText, GraduationCap,
+  MapPin, Layers3, CalendarDays, UserRound, } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { TechStack } from "@/components/tech-logo";
 import Link from "next/link";
@@ -21,11 +21,18 @@ function monogram(name: string) {
 }
 
 function Avatar({ size = "medium" }: { size?: "small" | "medium" | "large" }) {
-  return <span className={`avatar avatar--${size}`} aria-label={`Illustrative avatar for ${portfolio.name}`}><img className="portfolio-avatar-img" src={media.avatar} alt="" decoding="async" fetchPriority={size === "large" ? "high" : "auto"} /></span>;
+  return <span className={`avatar avatar--${size}`} aria-label={`Illustrative avatar for ${portfolio.name}`}><img className="portfolio-avatar-img" src={media.avatar} alt="" /></span>;
 }
 
 function Heading({ kicker, title, id, right }: { kicker: string; title: string; id?: string; right?: React.ReactNode }) {
   return <div className="section-heading" id={id}><div><span className="eyebrow">{kicker}</span><h2>{title}</h2></div>{right}</div>;
+}
+
+function ProjectArt({ type, number }: { type: string; number: string }) {
+  return <div className={`project-art project-art--${type}`} aria-hidden="true">
+    <div className="art-top"><span className="art-dots"><i /><i /><i /></span><span>PROJECT / {number}</span></div>
+    {type === "thesis" ? <div className="art-thesis"><FileText size={35} strokeWidth={1.4}/><span>RESEARCH<br/>AND SYSTEMS</span><div className="art-lines"><i/><i/><i/></div></div> : type === "portfolio" ? <div className="art-portfolio"><span className="art-mini-label">DEVELOPER PORTFOLIO</span><strong>Crafted<br/>for the web<span>.</span></strong><span className="art-mini-button">Explore Work <ArrowUpRight size={12}/></span></div> : <div className="art-future"><Layers3 size={52} strokeWidth={1}/><strong>WHAT&apos;S NEXT?</strong><span>Always building, always learning.</span></div>}
+  </div>;
 }
 
 export default function OverviewPage() {
@@ -62,12 +69,12 @@ export default function OverviewPage() {
           <div className="profile-tabs" aria-label="Portfolio pages"><Link href="/activity">Posts & Activity</Link><Link href="/projects">Projects</Link><Link href="/achievements">Achievements</Link></div>
         </div>
 
-        <section className="feed-intro panel"><div className="feed-avatar"><Avatar size="small"/></div><div><strong>Hi, welcome to my corner of the internet.</strong><p>A little about what I do, what I&apos;m learning, and what I&apos;m building.</p></div><button className="simple-arrow" onClick={() => jump("about")} aria-label="Read about me"><ArrowRight size={20}/></button></section>
+        <section className="feed-intro panel"><div className="feed-avatar"><span className="avatar avatar--small" aria-hidden="true"><UserRound size={16} strokeWidth={2}/></span></div><div><strong>Hi, welcome to my corner of the internet.</strong><p>A little about what I do, what I&apos;m learning, and what I&apos;m building.</p></div><button className="simple-arrow" onClick={() => jump("about")} aria-label="Read about me"><ArrowRight size={20}/></button></section>
 
 
         <section className="content-panel panel" id="about"><Heading kicker="01 / PROFILE" title="A Little About Me"/><div className="about-copy"><p>{portfolio.summary}</p><p>I am seeking on-the-job training where I can contribute to real IT work while continuing to build my skills.</p></div><div className="three-stats"><div><strong>BSCS</strong><span>Academic Background</span></div><div><strong>Full-Stack</strong><span>Area of Interest</span></div><div><strong>Always</strong><span>Learning & Improving</span></div></div></section>
 
-        <section className="content-panel panel" id="projects"><Heading kicker="02 / SELECTED WORK" title="Projects & Work" right={<span className="section-count">{filteredProjects.length.toString().padStart(2,"0")} PROJECTS</span>}/><div className="filter-row"><div className="filter-buttons">{["All Work", "Development", "Academic"].map(filter => <button key={filter} className={projectFilter === filter ? "chosen" : ""} onClick={() => setProjectFilter(filter)}>{filter}</button>)}</div><span className="project-context">A record of things I&apos;ve worked on</span></div><div className="projects-list">{filteredProjects.map((p) => <article className="project-item" key={p.number}><Link href={`/projects/${p.slug}`}><img className="project-cover-image" src={p.coverImage} alt={`${p.title} preview`} loading="lazy" decoding="async" /></Link><div className="project-details"><div className="project-topline"><span>{p.category}</span><span>{p.number} / 0{portfolio.projects.length}</span></div><h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p><TechStack items={p.stack} /><Link href={`/projects/${p.slug}`} className="project-link">View Project<ArrowUpRight size={16}/></Link></div></article>)}{filteredProjects.length === 0 && <div className="empty-projects">No projects match this filter. <button onClick={() => {setProjectFilter("All Work");}}>Clear Filters</button></div>}</div></section>
+        <section className="content-panel panel" id="projects"><Heading kicker="02 / SELECTED WORK" title="Projects & Work" right={<span className="section-count">{filteredProjects.length.toString().padStart(2,"0")} PROJECTS</span>}/><div className="filter-row"><div className="filter-buttons">{["All Work", "Development", "Academic"].map(filter => <button key={filter} className={projectFilter === filter ? "chosen" : ""} onClick={() => setProjectFilter(filter)}>{filter}</button>)}</div><span className="project-context">A record of things I&apos;ve worked on</span></div><div className="projects-list">{filteredProjects.map((p) => <article className="project-item" key={p.number}><ProjectArt type={p.type} number={p.number}/><div className="project-details"><div className="project-topline"><span>{p.category}</span><span>{p.number} / 0{portfolio.projects.length}</span></div><h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p><TechStack items={p.stack} /><Link href={`/projects/${p.slug}`} className="project-link">View Case Study<ArrowUpRight size={16}/></Link></div></article>)}{filteredProjects.length === 0 && <div className="empty-projects">No projects match this filter. <button onClick={() => {setProjectFilter("All Work");}}>Clear Filters</button></div>}</div></section>
 
         <section className="content-panel panel" id="skills"><Heading kicker="03 / WHAT I USE" title="Tools & Technologies"/><p className="section-description">Technologies and tools I use or am currently developing my skills in.</p><div className="skill-groups">{portfolio.skills.map(group => <div className="skill-group" key={group.category}><div className="skill-group-title"><Layers3 size={17}/><h3>{group.category}</h3></div><TechStack items={group.items} /></div>)}</div></section>
 
