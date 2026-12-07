@@ -755,3 +755,48 @@ html {
 @media (max-width: 760px) {
   .inner-page-heading .inner-heading-cover { height: 10px; min-height: 10px; }
 }
+
+
+/* Keep full project artwork inside a consistently padded card. */
+.directory-project {
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  min-height: 0;
+}
+.directory-project .directory-project-preview {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.directory-project-preview img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.directory-project-content {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+.directory-project-content h2 { margin: 10px 0 6px; }
+.project-item > a:first-child { align-self: start; min-width: 0; }
+.project-cover-image { border: 1px solid var(--line); border-radius: 4px; }
+
+/* Restore compact achievement cards while retaining chronological order. */
+.achievement-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+.achievement-card { display: flex; flex-direction: column; min-width: 0; }
+.achievement-card-body { display: flex; flex-direction: column; flex: 1; }
+.achievement-card-body .achievement-meta { margin-top: auto; padding-top: 10px; }
+.achievement-image-trigger::before { content: none; }
+.achievement-image-trigger { background: var(--bg); }
+@media (max-width: 760px) {
+  .directory-project { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .directory-project-content { padding: 2px 2px 4px; }
+}

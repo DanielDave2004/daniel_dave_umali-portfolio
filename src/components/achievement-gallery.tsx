@@ -20,13 +20,9 @@ function monthOrder(date: string) {
 export function AchievementGallery() {
  const [active,setActive] = useState<Item|null>(null);
  const [filter,setFilter] = useState("All");
- const groups = new Map<string, Item[]>();
- for (const item of entries.filter(item => filter === "All" || item.type === filter)
-   .sort((a, b) => monthOrder(b.date) - monthOrder(a.date))) {
-   const group = groups.get(item.date) ?? [];
-   group.push(item);
-   groups.set(item.date, group);
- }
+ const sortedItems = entries
+  .filter(item => filter === "All" || item.type === filter)
+  .sort((a, b) => monthOrder(b.date) - monthOrder(a.date));
  const closeRef = useRef<HTMLButtonElement>(null);
  useEffect(() => {
   if (!active) return;
@@ -47,13 +43,13 @@ export function AchievementGallery() {
   };
  },[active]);
  return <><div className="achievement-filter" role="group" aria-label="Filter achievements">{["All","Certification","Competition"].map(f=><button key={f} className={filter===f?"chosen":""} onClick={()=>setFilter(f)}>{f === "All" ? "All" : `${f}s`}</button>)}</div>
- <>{Array.from(groups, ([date, items]) => <section className="achievement-month" key={date}><h3 className="achievement-month-title">{date}</h3><div className="achievement-grid">{items.map(item => <article className="achievement-card" key={item.id}>
+ <div className="achievement-grid">{sortedItems.map(item => <article className="achievement-card" key={item.id}>
   <button className="achievement-image-trigger" style={{ "--cert": `url("${item.image}")` } as CSSProperties} onClick={()=>setActive(item)} aria-label={`View Image for ${item.title}`}>
    <img src={item.image} alt={`${item.type} image for ${item.title}`} loading="lazy" decoding="async" />
    <span className="achievement-zoom"><ImageIcon size={15}/> View Image</span>
   </button>
   <div className="achievement-card-body"><span className="eyebrow">{item.type === "Certification" ? <Award size={14}/> : <Trophy size={14}/>} {item.type}</span><h3>{item.title}</h3><p className="achievement-source">{item.source}</p><p>{item.description}</p><div className="achievement-meta"><span><CalendarDays size={14}/>{item.date}</span><span>{item.detail}</span></div>{item.url && <a href={item.url} target="_blank" rel="noopener noreferrer">Verify / Learn More <ExternalLink size={14}/></a>}</div>
- </article>)}</div></section>)}</>
+ </article>)}</div>
  {active && createPortal(<div className="achievement-modal-backdrop" onMouseDown={e => {if(e.target===e.currentTarget)setActive(null);}}><section className="achievement-modal" role="dialog" aria-modal="true" aria-label={active.title}>
   <div className="achievement-modal-header"><div><strong>{active.title}</strong><span>{active.type} · {active.date}</span></div><button ref={closeRef} onClick={()=>setActive(null)} className="icon-button" aria-label="Close image"><X size={22}/></button></div>
   <div className="achievement-modal-image"><img src={active.image} alt={`${active.title} credential`}/></div>
