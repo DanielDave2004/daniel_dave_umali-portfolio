@@ -9,8 +9,7 @@ export function generateStaticParams() { return portfolio.projects.map(p => ({sl
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}) { const {slug}=await params;const p=portfolio.projects.find(x=>x.slug===slug);return {title:p ? `${p.title} | Projects` : "Project not found"}; }
 export default async function ProjectDetail({params}:{params:Promise<{slug:string}>}) {
  const {slug}=await params; const p=portfolio.projects.find(x=>x.slug===slug); if (!p) notFound();
- return <InnerShell title={p.title} eyebrow="PROJECT CASE STUDY" description={p.description}>
-  <div className={`project-detail-banner panel project-detail-banner--${p.type}`}><div className="eyebrow">{p.number} / {p.category}</div><strong>{p.title}</strong><span>PROJECT OVERVIEW</span></div>
+ return <InnerShell title={p.title} eyebrow="PROJECT DETAILS" description={p.description}>
   <PageSection title="Project Screenshots" label="IMAGE GALLERY"><ProjectImageGallery title={p.title} images={p.gallery} isExample={p.imagesAreExamples}/></PageSection>
   <PageSection title="Project Overview" label="THE WORK"><p className="inner-body-text">{p.description}</p><div className="case-facts"><div><CalendarDays size={17}/><span>Timeline</span><strong>{p.duration}</strong></div><div><UserRound size={17}/><span>My Role</span><strong>{p.role}</strong></div><div><CheckCircle2 size={17}/><span>Status</span><strong>{p.status}</strong></div></div></PageSection>
   <PageSection title="Key Contributions" label="HIGHLIGHTS"><ul className="clean-points">{p.highlights.map(h=><li key={h}><CheckCircle2 size={17}/>{h}</li>)}</ul></PageSection>
