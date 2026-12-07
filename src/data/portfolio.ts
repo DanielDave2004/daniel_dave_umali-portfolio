@@ -25,7 +25,10 @@ export const portfolio = {
     { category: "Programming Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "PHP", "C#", "C++", "Dart"] },
     { category: "Frontend Development", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Bootstrap", "Vite", "TanStack Query"] },
     { category: "Backend & API", items: ["Node.js", "Express.js", "FastAPI", "REST APIs"] },
-    { category: "Mobile Development", items: ["Flutter"] },
+    {
+      category: "Mobile Development",
+      items: ["Flutter", "React Native", "Expo"],
+    },
     { category: "Cloud & Deployment", items: ["Cloudflare Workers", "Vercel", "Netlify", "Render"] },
     { category: "Databases & BaaS", items: ["MySQL", "PostgreSQL", "Supabase"] },
     { category: "Developer Tools & Platforms", items: ["Git", "GitHub", "VS Code", "WordPress", "Blogger"] },
@@ -75,17 +78,9 @@ export const portfolio = {
     },
     {
       slug: "idframe-studio",
-      coverImage: "/projects/idframe/showcase.png",
-      gallery: [
-        "/projects/idframe/1.png",
-        "/projects/idframe/2.png",
-        "/projects/idframe/3.png",
-        "/projects/idframe/4.png",
-        "/projects/idframe/5.png",
-        "/projects/idframe/6.png",
-        "/projects/idframe/7.png",
-      ],
-      imagesAreExamples: false,
+      coverImage: "/projects/project-demo-2.jpg", // Replace with a real screenshot
+      gallery: ["/projects/project-demo-1.jpg", "/projects/project-demo-2.jpg"], // Replace with real screenshots
+      imagesAreExamples: true,
       githubUrl: "https://github.com/DanielDave2004/idframe-studio",
       liveUrl: "https://idframe-studio-web.pages.dev",
       documentationUrl: "",
@@ -122,17 +117,9 @@ export const portfolio = {
     },
     {
       slug: "knovara",
-      coverImage: "/projects/knovara/showcase.png",
-      gallery: [
-        "/projects/knovara/1.png",
-        "/projects/knovara/2.png",
-        "/projects/knovara/3.png",
-        "/projects/knovara/4.png",
-        "/projects/knovara/5.png",
-        "/projects/knovara/6.png",
-        "/projects/knovara/7.png",
-      ],
-      imagesAreExamples: false,
+      coverImage: "/projects/project-demo-1.jpg", // Replace with a real screenshot
+      gallery: ["/projects/project-demo-1.jpg", "/projects/project-demo-2.jpg"], // Replace with real screenshots
+      imagesAreExamples: true,
       githubUrl: "https://github.com/DanielDave2004/knovara",
       liveUrl: "https://knovara-web.vercel.app",
       documentationUrl: "",
