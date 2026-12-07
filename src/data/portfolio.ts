@@ -36,7 +36,7 @@ export const portfolio = {
   projects: [
     {
       slug: "greenway-smart-waste-management",
-      coverImage: "/projects/project-demo-1.jpg", // Replace with a real screenshot
+      coverImage: "/projects/greenway-thumbnail.png",
       gallery: ["/projects/project-demo-1.jpg", "/projects/project-demo-2.jpg"], // Replace with real screenshots
       imagesAreExamples: true,
       githubUrl: "https://github.com/jztn-zw/Greenway-Candelaria",
