@@ -2,7 +2,12 @@ import { Layers3 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { TechStack } from "@/components/tech-logo";
 import { InnerShell, PageSection } from "@/components/inner-shell";
-export const metadata = { title: "Tech Stack | Daniel Dave M. Umali" };
+export const metadata = {
+  title: "Tech Stack | Daniel Dave M. Umali",
+  description:
+    "Explore the programming languages, frameworks, databases, and development tools used by Daniel Dave Umali.",
+  alternates: { canonical: "/skills" },
+};
 export default function SkillsPage() {
   return (
     <InnerShell

@@ -1,6 +1,11 @@
 import { InnerShell, PageSection } from "@/components/inner-shell";
 import { AchievementGallery } from "@/components/achievement-gallery";
-export const metadata = { title: "Achievements | Daniel Dave M. Umali" };
+export const metadata = {
+  title: "Achievements | Daniel Dave M. Umali",
+  description:
+    "Explore Daniel Dave Umali’s certificates, courses, and competition participation.",
+  alternates: { canonical: "/achievements" },
+};
 export default function AchievementsPage() {
   return (
     <InnerShell

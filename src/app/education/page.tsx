@@ -1,7 +1,12 @@
 import { CalendarDays, GraduationCap } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { InnerShell, PageSection } from "@/components/inner-shell";
-export const metadata = { title: "Education | Daniel Dave M. Umali" };
+export const metadata = {
+  title: "Education | Daniel Dave M. Umali",
+  description:
+    "View Daniel Dave Umali’s Bachelor of Science in Computer Science education and academic background.",
+  alternates: { canonical: "/education" },
+};
 export default function EducationPage() {
   return (
     <InnerShell

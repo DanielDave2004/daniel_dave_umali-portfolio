@@ -12,7 +12,8 @@ export const metadata: Metadata = {
       "Daniel Dave Umali | Computer Science Student | Full-Stack Developer",
     template: "%s",
   },
-  description: portfolio.intro,
+  description: `Daniel Dave Umali — ${portfolio.intro} Explore my software projects, technical skills, education, and resume.`,
+  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   ...(googleVerification
     ? { verification: { google: googleVerification } }
@@ -37,6 +38,8 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: portfolio.name,
+  alternateName: "Daniel Dave Umali",
+  image: `${siteUrl}/images/danieldaveumali.jpg`,
   jobTitle: portfolio.role,
   description: portfolio.intro,
   url: siteUrl,

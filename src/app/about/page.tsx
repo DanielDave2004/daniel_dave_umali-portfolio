@@ -2,7 +2,12 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin, UserRound } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { InnerShell, PageSection } from "@/components/inner-shell";
-export const metadata = { title: "About | Daniel Dave M. Umali" };
+export const metadata = {
+  title: "About | Daniel Dave M. Umali",
+  description:
+    "Learn about Daniel Dave Umali, a computer science student and full-stack developer in Quezon, Philippines.",
+  alternates: { canonical: "/about" },
+};
 export default function AboutPage() {
   return (
     <InnerShell

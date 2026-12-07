@@ -9,7 +9,12 @@ import {
 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { InnerShell, PageSection } from "@/components/inner-shell";
-export const metadata = { title: "Contact | Daniel Dave M. Umali" };
+export const metadata = {
+  title: "Contact | Daniel Dave M. Umali",
+  description:
+    "Contact Daniel Dave Umali for OJT opportunities, software development projects, and collaborations.",
+  alternates: { canonical: "/contact" },
+};
 export default function ContactPage() {
   return (
     <InnerShell

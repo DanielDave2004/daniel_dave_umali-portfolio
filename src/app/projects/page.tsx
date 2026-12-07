@@ -1,6 +1,11 @@
 import { InnerShell } from "@/components/inner-shell";
 import { ProjectDirectory } from "@/components/project-directory";
-export const metadata = { title: "Projects | Daniel Dave M. Umali" };
+export const metadata = {
+  title: "Projects | Daniel Dave M. Umali",
+  description:
+    "Explore Daniel Dave Umali’s academic and personal software projects, including Greenway, Knovara, and IDFrame Studio.",
+  alternates: { canonical: "/projects" },
+};
 export default function ProjectsPage() {
   return (
     <InnerShell

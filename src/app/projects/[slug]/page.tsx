@@ -22,7 +22,13 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const p = portfolio.projects.find((x) => x.slug === slug);
-  return { title: p ? `${p.title} | Projects` : "Project not found" };
+  if (!p) notFound();
+
+  return {
+    title: `${p.title} | Daniel Dave Umali`,
+    description: p.description,
+    alternates: { canonical: `/projects/${p.slug}` },
+  };
 }
 export default async function ProjectDetail({
   params,

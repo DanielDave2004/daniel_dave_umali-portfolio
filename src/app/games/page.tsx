@@ -6,6 +6,7 @@ import { gameSettings } from "@/data/game";
 export const metadata: Metadata = {
   title: `${gameSettings.gameTitle} | Daniel Dave M. Umali`,
   description: gameSettings.description,
+  alternates: { canonical: "/games" },
 };
 
 export default function GamesPage() {
