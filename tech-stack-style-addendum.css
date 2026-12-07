@@ -20,4 +20,7 @@
 [data-theme="dark"] .quick-stack .tech-logo.tech-stack-svg {
   filter: brightness(0) invert(1) !important;
 }
-.tech-item--text-only { justify-content: center !important; text-align: center !important; }
+.tech-item--text-only {
+  justify-content: center !important;
+  text-align: center !important;
+}

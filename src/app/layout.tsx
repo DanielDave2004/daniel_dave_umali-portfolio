@@ -8,20 +8,27 @@ import { googleVerification, siteUrl } from "@/data/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Daniel Dave Umali - Computer Science Student | Full-Stack Developer",
+    default:
+      `${portfolio.name} | ${portfolio.role}`,
     template: "%s",
   },
   description: portfolio.intro,
   robots: { index: true, follow: true },
-  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   openGraph: {
     type: "website",
     siteName: portfolio.name,
-    title: `${portfolio.name} | Computer Science Student`,
+    title: `${portfolio.name} | ${portfolio.role}`,
     description: portfolio.intro,
     images: [{ url: "/images/danieldaveumali.jpg" }],
   },
-  twitter: { card: "summary", title: `${portfolio.name} | Computer Science Student`, description: portfolio.intro },
+  twitter: {
+    card: "summary",
+    title: `${portfolio.name} | ${portfolio.role}`,
+    description: portfolio.intro,
+  },
 };
 
 const personJsonLd = {
@@ -34,12 +41,18 @@ const personJsonLd = {
   sameAs: [portfolio.github, portfolio.linkedin],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
-        {children}<CircleCursor />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {children}
+        <CircleCursor />
       </body>
     </html>
   );

@@ -35,8 +35,12 @@ export function CircleCursor() {
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       if (target !== previousTarget) {
-        const interactive = target instanceof Element && Boolean(target.closest('a, button, [role="button"], label, select'));
-        const typing = target instanceof Element && Boolean(target.closest('input, textarea, [contenteditable="true"]'));
+        const interactive =
+          target instanceof Element &&
+          Boolean(target.closest('a, button, [role="button"], label, select'));
+        const typing =
+          target instanceof Element &&
+          Boolean(target.closest('input, textarea, [contenteditable="true"]'));
         ring.classList.toggle("cursor-active", interactive);
         dot.classList.toggle("cursor-typing", typing);
         ring.classList.toggle("cursor-typing", typing);
@@ -81,5 +85,10 @@ export function CircleCursor() {
     };
   }, []);
 
-  return <div className="circle-cursor-layer" aria-hidden="true"><div ref={ringRef} className="circle-cursor-ring"/><div ref={dotRef} className="circle-cursor-dot"/></div>;
+  return (
+    <div className="circle-cursor-layer" aria-hidden="true">
+      <div ref={ringRef} className="circle-cursor-ring" />
+      <div ref={dotRef} className="circle-cursor-dot" />
+    </div>
+  );
 }

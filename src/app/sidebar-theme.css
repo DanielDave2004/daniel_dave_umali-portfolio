@@ -38,11 +38,20 @@
   pointer-events: none;
   z-index: 0;
 }
-.site-shell .layout { position: relative; }
-.site-shell .layout > * { position: relative; z-index: 1; }
-.site-shell .layout > .left-sidebar { position: sticky; }
+.site-shell .layout {
+  position: relative;
+}
+.site-shell .layout > * {
+  position: relative;
+  z-index: 1;
+}
+.site-shell .layout > .left-sidebar {
+  position: sticky;
+}
 @media (max-width: 1190px) and (min-width: 761px) {
-  .site-shell::before { width: calc((100vw - min(100vw, 1512px)) / 2 + 232px); }
+  .site-shell::before {
+    width: calc((100vw - min(100vw, 1512px)) / 2 + 232px);
+  }
 }
 /* Color the entire sidebar area rather than each section. */
 .site-shell .layout > .left-sidebar {
@@ -113,11 +122,17 @@
   border-radius: 2px;
   background: var(--dashboard-side-active-ink) !important;
 }
-.site-shell .left-sidebar .side-nav .active-indicator { display: none !important; }
-.site-shell .left-sidebar .side-nav .side-ext { margin-left: auto; }
+.site-shell .left-sidebar .side-nav .active-indicator {
+  display: none !important;
+}
+.site-shell .left-sidebar .side-nav .side-ext {
+  margin-left: auto;
+}
 
 @media (max-width: 760px) {
-  .site-shell::before { display: none; }
+  .site-shell::before {
+    display: none;
+  }
   .site-shell .layout > .left-sidebar {
     position: fixed;
     background: var(--dashboard-side-bg) !important;
@@ -130,8 +145,12 @@
     padding: 20px 15px !important;
     border-radius: 0 !important;
   }
-  .site-shell .left-sidebar .mobile-drawer-head { color: var(--dashboard-side-text); }
-  .site-shell .left-sidebar .mobile-drawer-head .icon-button { color: var(--dashboard-side-text); }
+  .site-shell .left-sidebar .mobile-drawer-head {
+    color: var(--dashboard-side-text);
+  }
+  .site-shell .left-sidebar .mobile-drawer-head .icon-button {
+    color: var(--dashboard-side-text);
+  }
 }
 
 /* Keep the full-width background in sync with light/dark mode. */
@@ -139,16 +158,23 @@
 .site-shell .layout > .left-sidebar,
 .site-shell .left-sidebar .side-nav a,
 .site-shell .left-sidebar .side-nav button {
-  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
 }
 @media (max-width: 760px) {
-  .site-shell .layout > .left-sidebar { background: var(--dashboard-side-bg) !important; }
+  .site-shell .layout > .left-sidebar {
+    background: var(--dashboard-side-bg) !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-shell::before,
   .site-shell .layout > .left-sidebar,
   .site-shell .left-sidebar .side-nav a,
-  .site-shell .left-sidebar .side-nav button { transition: none; }
+  .site-shell .left-sidebar .side-nav button {
+    transition: none;
+  }
 }
 
 /* Align sidebar headings, icons and link titles closer to the far-left edge. */
@@ -215,8 +241,9 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.site-shell .profile-tabs a:hover { border-bottom-color: var(--text); }
-
+.site-shell .profile-tabs a:hover {
+  border-bottom-color: var(--text);
+}
 
 /* Trim the sidebar's right gutter so the scrollbar sits flush without extra blank space. */
 .site-shell .layout > .left-sidebar {
@@ -316,8 +343,471 @@
 
 /* No duplicate profile intro: let MENU start just below the site header. */
 @media (min-width: 761px) {
-  .site-shell .layout > .left-sidebar { padding-top: 12px !important; }
+  .site-shell .layout > .left-sidebar {
+    padding-top: 12px !important;
+  }
 }
 @media (max-width: 760px) {
-  .site-shell .layout > .left-sidebar { padding-top: 16px !important; }
+  .site-shell .layout > .left-sidebar {
+    padding-top: 16px !important;
+  }
+}
+
+/* Responsive layout: preserve the full desktop composition, then adapt to the
+   available viewport rather than relying on fixed card widths. */
+@media (max-width: 1024px) {
+  .site-shell::before {
+    display: none;
+  }
+
+  .site-shell .layout.layout--no-right {
+    display: block;
+    width: 100%;
+    padding: 16px clamp(12px, 2.5vw, 24px) 36px;
+  }
+
+  .site-shell .topbar {
+    height: 64px;
+  }
+
+  .site-shell .shared-topbar {
+    gap: 10px;
+    padding-inline: clamp(12px, 2.5vw, 24px);
+  }
+
+  .site-shell .shared-topbar .brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .shared-topbar .brand-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .site-shell .shared-topbar .header-actions {
+    flex: none;
+    gap: 4px;
+  }
+
+  .site-shell .shared-topbar .mobile-menu {
+    display: grid;
+    order: 99;
+    margin-left: 0;
+    flex: none;
+  }
+
+  .site-shell .shared-topbar .icon-button,
+  .mobile-drawer-head .icon-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-shell .layout > .left-sidebar {
+    position: fixed;
+    z-index: 60 !important;
+    inset: 0 auto 0 0;
+    width: min(300px, 86vw);
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 16px 12px max(16px, env(safe-area-inset-bottom)) !important;
+    background: var(--dashboard-side-bg) !important;
+    box-shadow: 5px 0 24px rgb(0 0 0 / 18%) !important;
+    overflow: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 200ms ease,
+      visibility 200ms;
+  }
+
+  .site-shell .layout > .left-sidebar.left-sidebar--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .site-shell .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 4px 12px;
+  }
+
+  .site-shell .drawer-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 55%);
+  }
+
+  body:has(.left-sidebar--open) {
+    overflow: hidden;
+  }
+
+  .site-shell .left-sidebar .side-nav > a,
+  .site-shell .left-sidebar .side-nav > button {
+    min-height: 44px;
+  }
+
+  .main-column,
+  .main-column > *,
+  .project-details,
+  .directory-project-content,
+  .education-card > div,
+  .contact-link-list a > span {
+    min-width: 0;
+  }
+
+  .section-heading,
+  .filter-row,
+  .filter-buttons,
+  .directory-filters,
+  .achievement-filter,
+  .directory-meta,
+  .project-topline,
+  .achievement-meta {
+    flex-wrap: wrap;
+  }
+
+  .main-column h1,
+  .main-column h2,
+  .main-column h3,
+  .main-column p,
+  .plain-email,
+  .inner-breadcrumb,
+  .contact-link-list small {
+    overflow-wrap: anywhere;
+  }
+
+  .project-item,
+  .directory-project {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .project-details,
+  .directory-project-content {
+    min-height: 0;
+  }
+
+  .github-calendar-scroll {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .tech-item {
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .arcade-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .site-shell .topbar {
+    height: 60px;
+  }
+
+  .site-shell .shared-topbar .brand-mark {
+    width: 34px !important;
+    height: 32px !important;
+  }
+
+  .site-shell .shared-topbar .brand {
+    gap: 7px;
+  }
+
+  .site-shell .shared-topbar .brand-name {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .site-shell .shared-topbar .brand-name small {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .site-shell .layout.layout--no-right {
+    padding: 12px 12px 28px;
+  }
+
+  .profile-card .cover-art {
+    height: clamp(96px, 23vw, 148px);
+    padding: 0;
+  }
+
+  .profile-card .profile-row {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .profile-card .profile-row .avatar--large {
+    width: clamp(82px, 22vw, 116px);
+    height: clamp(82px, 22vw, 116px);
+    margin-top: -42px;
+  }
+
+  .profile-card .profile-buttons {
+    justify-content: flex-end;
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .profile-card .profile-buttons .button {
+    min-height: 40px;
+    height: auto;
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .profile-card .profile-info {
+    padding-top: 12px;
+  }
+
+  .profile-card .name-line h1 {
+    font-size: clamp(20px, 4.5vw, 25px);
+  }
+
+  .profile-card .profile-intro {
+    line-height: 1.7;
+  }
+
+  .feed-intro {
+    gap: 10px;
+  }
+
+  .feed-intro > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .feed-intro .simple-arrow {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .content-panel,
+  .inner-section,
+  .contact-panel,
+  .inner-heading-body {
+    padding: 16px;
+  }
+
+  .project-item,
+  .directory-project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .project-item > a:first-child,
+  .directory-project .directory-project-preview {
+    width: 100%;
+  }
+
+  .project-item .project-cover-image,
+  .directory-project-preview img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .project-details,
+  .directory-project-content {
+    min-height: 0;
+  }
+
+  .directory-filters button,
+  .filter-buttons button,
+  .achievement-filter button {
+    min-height: 40px;
+  }
+
+  .project-gallery-feature {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 6px;
+  }
+
+  .project-gallery-thumbnails button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-gallery-zoom,
+  .achievement-zoom {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+  }
+
+  .case-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .contact-actions .button {
+    min-height: 42px;
+  }
+
+  .site-shell .directory-search input,
+  .portfolio-modal-email input,
+  .portfolio-modal-email textarea,
+  .assistant-modal .assistant-form input {
+    font-size: 16px;
+  }
+
+  .portfolio-modal-shade {
+    padding: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .portfolio-modal-shade .portfolio-modal-window {
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+  }
+
+  .portfolio-modal-window .portfolio-modal-toolbar {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .portfolio-modal-toolbar strong {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-modal-toolbar .portfolio-modal-close {
+    width: 42px;
+    height: 42px;
+  }
+
+  .portfolio-modal-window.assistant-modal {
+    height: min(580px, 100%);
+  }
+
+  .assistant-modal .assistant-form button {
+    min-height: 44px;
+    width: 44px;
+  }
+
+  .portfolio-modal-email .contact-email-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-modal-email .contact-email-modal-content {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .project-gallery-large {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .project-gallery-large img {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .arcade-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .arcade-card {
+    min-width: 0;
+  }
+
+  .arcade-card-body {
+    padding: 10px;
+  }
+
+  .arcade-dpad {
+    grid-template-columns: repeat(3, minmax(0, 64px));
+  }
+
+  .arcade-dpad--five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .site-shell .shared-topbar {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .site-shell .shared-topbar .header-actions {
+    gap: 0;
+  }
+
+  .site-shell .shared-topbar .icon-button {
+    width: 38px;
+  }
+
+  .site-shell .layout.layout--no-right {
+    padding-inline: 8px;
+  }
+
+  .profile-card .profile-content,
+  .content-panel,
+  .inner-section,
+  .contact-panel,
+  .inner-heading-body {
+    padding-inline: 12px;
+  }
+
+  .profile-card .profile-buttons {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .profile-card .profile-buttons .button {
+    flex: 1 1 0;
+  }
+
+  .three-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .three-stats > div {
+    border-right: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-facts,
+  .arcade-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .site-shell .layout > .left-sidebar {
+    transition: none;
+  }
 }

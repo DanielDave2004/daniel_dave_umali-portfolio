@@ -9,7 +9,8 @@ export const portfolio = {
   phone: "+63 995 985 1142",
   github: "https://github.com/DanielDave2004",
   linkedin: "https://www.linkedin.com/in/danieldavemumali/",
-  intro: "Fourth-year BS Computer Science student and full-stack developer seeking an On-the-Job Training (OJT) opportunity.",
+  intro:
+    "Fourth-year BS Computer Science student and full-stack developer seeking an On-the-Job Training (OJT) opportunity.",
   summary: [
     "I am a fourth-year Bachelor of Science in Computer Science student with a strong foundation in programming, full-stack web development, and database management.",
     "I have developed and deployed academic and personal software projects, integrated AI technologies, and built responsive web applications.",
@@ -22,16 +23,78 @@ export const portfolio = {
     description: "Candelaria, Quezon, Philippines",
   },
   skills: [
-    { category: "Programming Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "PHP", "C#", "C++", "Dart"] },
-    { category: "Frontend Development", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Bootstrap", "Vite", "TanStack Query"] },
-    { category: "Backend & API", items: ["Node.js", "Express.js", "FastAPI", "REST APIs"] },
-    { category: "Mobile Development", items: ["Flutter", "React Native", "Expo"] },
-    { category: "Cloud & Deployment", items: ["Cloudflare Workers", "Vercel", "Netlify", "Render"] },
-    { category: "Databases & BaaS", items: ["MySQL", "PostgreSQL", "Supabase"] },
-    { category: "Developer Tools & Platforms", items: ["Git", "GitHub", "VS Code", "WordPress", "Blogger"] },
-    { category: "AI & LLM Integration", items: ["Prompt Engineering", "Gemini API", "ChatGPT", "Claude", "Gemini", "Grok", "Cloudflare Workers AI"] },
-    { category: "Testing & Quality Assurance", items: ["Manual Testing", "Unit Testing", "Integration Testing", "API Testing", "Debugging"] },
-    { category: "Documentation", items: ["Technical Documentation", "System Documentation"] },
+    {
+      category: "Programming Languages",
+      items: [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "PHP",
+        "C#",
+        "C++",
+        "Dart",
+      ],
+    },
+    {
+      category: "Frontend Development",
+      items: [
+        "HTML",
+        "CSS",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Bootstrap",
+        "Vite",
+        "TanStack Query",
+      ],
+    },
+    {
+      category: "Backend & API",
+      items: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
+    },
+    {
+      category: "Mobile Development",
+      items: ["Flutter", "React Native", "Expo"],
+    },
+    {
+      category: "Cloud & Deployment",
+      items: ["Cloudflare Workers", "Vercel", "Netlify", "Render"],
+    },
+    {
+      category: "Databases & BaaS",
+      items: ["MySQL", "PostgreSQL", "Supabase"],
+    },
+    {
+      category: "Developer Tools & Platforms",
+      items: ["Git", "GitHub", "VS Code", "WordPress", "Blogger"],
+    },
+    {
+      category: "AI & LLM Integration",
+      items: [
+        "Prompt Engineering",
+        "Gemini API",
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Grok",
+        "Cloudflare Workers AI",
+      ],
+    },
+    {
+      category: "Testing & Quality Assurance",
+      items: [
+        "Manual Testing",
+        "Unit Testing",
+        "Integration Testing",
+        "API Testing",
+        "Debugging",
+      ],
+    },
+    {
+      category: "Documentation",
+      items: ["Technical Documentation", "System Documentation"],
+    },
   ],
   projects: [
     {
@@ -158,7 +221,8 @@ export const portfolio = {
       ],
       number: "03",
       category: "WEB DEVELOPMENT / AI",
-      title: "Knovara – AI-Powered Student Learning and Quiz Generation Platform",
+      title:
+        "Knovara – AI-Powered Student Learning and Quiz Generation Platform",
       description:
         "A full-stack portfolio demo that extracts content from PDF, DOCX, and PPTX documents and uses the Google Gemini API to generate interactive quizzes based on the source material.",
       stack: [
@@ -204,7 +268,8 @@ export const competitions = [
     date: "April 2026",
     result: "Certificate of Participation",
     category: "IT Quiz Bee",
-    description: "Participated in the IT Quiz Bee as part of the ISITE National IT Skills Competition.",
+    description:
+      "Participated in the IT Quiz Bee as part of the ISITE National IT Skills Competition.",
     link: "",
     example: false,
     image: "/certificates/isite-quiz-bee.jpg", // Replace with your actual participation certificate
@@ -213,7 +278,14 @@ export const competitions = [
 ];
 
 /** Optional activity feed. Empty until real milestones are added. */
-export const activities: { id: string; date: string; type: string; title: string; description: string; example: boolean }[] = [];
+export const activities: {
+  id: string;
+  date: string;
+  type: string;
+  title: string;
+  description: string;
+  example: boolean;
+}[] = [];
 
 /** Username used for the public GitHub contribution calendar. */
 export const githubUsername = "DanielDave2004";

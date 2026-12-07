@@ -1,7 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUp, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import {
+  ArrowUp,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 
 const WIDTH = 320;
 const HEIGHT = 216;
@@ -30,11 +37,30 @@ type GameState = {
   traveled: number;
 };
 
-function randomGap() { return 53 + Math.random() * 75; }
-function initialGame(best: number): GameState {
-  return { phase: "ready", y: 91, vy: 0, obstacles: [], particles: [], score: 0, best, time: 0, traveled: 0 };
+function randomGap() {
+  return 53 + Math.random() * 75;
 }
-function rect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string) {
+function initialGame(best: number): GameState {
+  return {
+    phase: "ready",
+    y: 91,
+    vy: 0,
+    obstacles: [],
+    particles: [],
+    score: 0,
+    best,
+    time: 0,
+    traveled: 0,
+  };
+}
+function rect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  color: string,
+) {
   ctx.fillStyle = color;
   ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
 }
@@ -48,7 +74,12 @@ function pixelMan(ctx: CanvasRenderingContext2D, x: number, y: number) {
   rect(ctx, x + 5, y + 9, 4, 1, "#8e6552");
   rect(ctx, x + 1, y + 11, 10, 2, "#aeb6be");
 }
-function drawRocket(ctx: CanvasRenderingContext2D, y: number, time: number, thrust: boolean) {
+function drawRocket(
+  ctx: CanvasRenderingContext2D,
+  y: number,
+  time: number,
+  thrust: boolean,
+) {
   const x = ROCKET_X;
   const yy = Math.round(y);
   if (thrust) {
@@ -68,7 +99,11 @@ function drawRocket(ctx: CanvasRenderingContext2D, y: number, time: number, thru
   rect(ctx, x + 17, yy + 3, 2, 2, "#fff");
   rect(ctx, x + 20, yy + 11, 2, 2, "#3b4650");
 }
-function drawObstacle(ctx: CanvasRenderingContext2D, obstacle: Obstacle, time: number) {
+function drawObstacle(
+  ctx: CanvasRenderingContext2D,
+  obstacle: Obstacle,
+  time: number,
+) {
   const x = Math.round(obstacle.x);
   const topH = Math.round(obstacle.gapY - GAP / 2);
   const bottom = Math.round(obstacle.gapY + GAP / 2);
@@ -85,8 +120,10 @@ function drawObstacle(ctx: CanvasRenderingContext2D, obstacle: Obstacle, time: n
   rect(ctx, x + 4, bottom, 3, FLOOR - bottom, edge);
   rect(ctx, x - 3, bottom, OBSTACLE_WIDTH + 6, 10, "#7c8997");
   rect(ctx, x - 3, bottom + 8, OBSTACLE_WIDTH + 6, 3, shadow);
-  for (let yy = 13; yy < topH - 10; yy += 24) rect(ctx, x + 15, yy, 5, 5, "#242c35");
-  for (let yy = bottom + 18; yy < FLOOR; yy += 24) rect(ctx, x + 15, yy, 5, 5, "#242c35");
+  for (let yy = 13; yy < topH - 10; yy += 24)
+    rect(ctx, x + 15, yy, 5, 5, "#242c35");
+  for (let yy = bottom + 18; yy < FLOOR; yy += 24)
+    rect(ctx, x + 15, yy, 5, 5, "#242c35");
   // Blinking warning lights at the openings.
   if (Math.floor(time * 4) % 2 === 0) {
     rect(ctx, x + 10, topH - 7, 5, 3, "#e9bd66");
@@ -98,26 +135,46 @@ function draw(ctx: CanvasRenderingContext2D, game: GameState) {
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
   rect(ctx, 0, 0, WIDTH, HEIGHT, "#111a25");
   for (let i = 0; i < 40; i++) {
-    const sx = ((i * 79 + 37 - game.traveled * (i % 3 + 1) * 0.06) % WIDTH + WIDTH) % WIDTH;
+    const sx =
+      (((i * 79 + 37 - game.traveled * ((i % 3) + 1) * 0.06) % WIDTH) + WIDTH) %
+      WIDTH;
     const sy = (i * 43 + 11) % (FLOOR - 12);
-    rect(ctx, sx, sy, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1, i % 5 === 0 ? "#a9b7c7" : "#556575");
+    rect(
+      ctx,
+      sx,
+      sy,
+      i % 4 === 0 ? 2 : 1,
+      i % 4 === 0 ? 2 : 1,
+      i % 5 === 0 ? "#a9b7c7" : "#556575",
+    );
   }
   // Pixel skyline and moonscape in the distance.
   rect(ctx, 240, 23, 19, 19, "#364251");
   rect(ctx, 244, 25, 12, 12, "#c9cdd4");
   for (let i = 0; i < 22; i++) {
-    const bx = ((i * 23 - game.traveled * 0.16) % (WIDTH + 25) + WIDTH + 25) % (WIDTH + 25) - 12;
+    const bx =
+      ((((i * 23 - game.traveled * 0.16) % (WIDTH + 25)) + WIDTH + 25) %
+        (WIDTH + 25)) -
+      12;
     const bh = 5 + ((i * 13) % 15);
     rect(ctx, bx, FLOOR - bh, 12, bh, "#202e3b");
   }
   for (const obstacle of game.obstacles) drawObstacle(ctx, obstacle, t);
-  for (const p of game.particles) rect(ctx, p.x, p.y, 2, 2, p.life > 0.16 ? "#efb85d" : "#a8704f");
+  for (const p of game.particles)
+    rect(ctx, p.x, p.y, 2, 2, p.life > 0.16 ? "#efb85d" : "#a8704f");
   const floatY = game.phase === "ready" ? Math.sin(t * 3.2) * 3 : 0;
-  drawRocket(ctx, game.y + floatY, t, game.phase === "playing" || game.phase === "ready");
+  drawRocket(
+    ctx,
+    game.y + floatY,
+    t,
+    game.phase === "playing" || game.phase === "ready",
+  );
   rect(ctx, 0, FLOOR, WIDTH, 2, "#95a1ab");
   rect(ctx, 0, FLOOR + 2, WIDTH, HEIGHT - FLOOR, "#273541");
   for (let i = 0; i < 20; i++) {
-    const px = ((i * 24 - game.traveled * 0.65) % (WIDTH + 30) + WIDTH + 30) % (WIDTH + 30);
+    const px =
+      (((i * 24 - game.traveled * 0.65) % (WIDTH + 30)) + WIDTH + 30) %
+      (WIDTH + 30);
     rect(ctx, px, FLOOR + 8 + (i % 2) * 4, 8, 2, "#60717e");
   }
   ctx.textAlign = "center";
@@ -138,12 +195,27 @@ function draw(ctx: CanvasRenderingContext2D, game: GameState) {
     ctx.textAlign = "center";
     ctx.font = "bold 14px monospace";
     ctx.fillStyle = "#f1f2f3";
-    ctx.fillText(game.phase === "ready" ? "ROCKET RUN" : game.phase === "paused" ? "PAUSED" : "GAME OVER", WIDTH / 2, 91);
+    ctx.fillText(
+      game.phase === "ready"
+        ? "ROCKET RUN"
+        : game.phase === "paused"
+          ? "PAUSED"
+          : "GAME OVER",
+      WIDTH / 2,
+      91,
+    );
     ctx.font = "8px monospace";
     ctx.fillStyle = "#c3d0d7";
-    if (game.phase === "over") ctx.fillText(`SCORE ${game.score}   BEST ${game.best}`, WIDTH / 2, 111);
+    if (game.phase === "over")
+      ctx.fillText(`SCORE ${game.score}   BEST ${game.best}`, WIDTH / 2, 111);
     else ctx.fillText("FLY THROUGH THE GAPS", WIDTH / 2, 111);
-    ctx.fillText(game.phase === "paused" ? "SPACE TO RESUME" : "SPACE / TAP TO " + (game.phase === "over" ? "RETRY" : "START"), WIDTH / 2, 132);
+    ctx.fillText(
+      game.phase === "paused"
+        ? "SPACE TO RESUME"
+        : "SPACE / TAP TO " + (game.phase === "over" ? "RETRY" : "START"),
+      WIDTH / 2,
+      132,
+    );
   }
 }
 
@@ -169,17 +241,27 @@ export function RocketGame() {
       osc.type = "square";
       osc.frequency.value = frequency;
       gain.gain.value = 0.035;
-      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audio.currentTime + duration,
+      );
       osc.connect(gain);
       gain.connect(audio.destination);
       osc.start();
       osc.stop(audio.currentTime + duration);
-    } catch { /* Audio is an optional enhancement. */ }
+    } catch {
+      /* Audio is an optional enhancement. */
+    }
   }, []);
 
   const action = useCallback(() => {
     const game = gameRef.current;
-    if (game.phase === "paused") { game.phase = "playing"; setPhase("playing"); lastFrameRef.current = 0; return; }
+    if (game.phase === "paused") {
+      game.phase = "playing";
+      setPhase("playing");
+      lastFrameRef.current = 0;
+      return;
+    }
     if (game.phase === "over" || game.phase === "ready") {
       const savedBest = game.best;
       gameRef.current = initialGame(savedBest);
@@ -191,21 +273,39 @@ export function RocketGame() {
       return;
     }
     game.vy = BOOST;
-    for (let i = 0; i < 3; i++) game.particles.push({ x: ROCKET_X - 4, y: game.y + 10, vx: -45 - Math.random() * 35, vy: Math.random() * 15 - 7, life: 0.28 });
+    for (let i = 0; i < 3; i++)
+      game.particles.push({
+        x: ROCKET_X - 4,
+        y: game.y + 10,
+        vx: -45 - Math.random() * 35,
+        vy: Math.random() * 15 - 7,
+        life: 0.28,
+      });
     beep(300, 0.035);
   }, [beep]);
 
   const pause = useCallback(() => {
     const g = gameRef.current;
-    if (g.phase === "playing") { g.phase = "paused"; setPhase("paused"); }
-    else if (g.phase === "paused") { g.phase = "playing"; setPhase("playing"); lastFrameRef.current = 0; }
+    if (g.phase === "playing") {
+      g.phase = "paused";
+      setPhase("paused");
+    } else if (g.phase === "paused") {
+      g.phase = "playing";
+      setPhase("playing");
+      lastFrameRef.current = 0;
+    }
   }, []);
 
   useEffect(() => {
     try {
       const saved = Number(window.localStorage.getItem("rocket-run-best") || 0);
-      if (Number.isFinite(saved) && saved >= 0) { gameRef.current.best = saved; setBest(saved); }
-    } catch { /* Storage can be disabled. */ }
+      if (Number.isFinite(saved) && saved >= 0) {
+        gameRef.current.best = saved;
+        setBest(saved);
+      }
+    } catch {
+      /* Storage can be disabled. */
+    }
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d", { alpha: false });
     if (!ctx) return;
@@ -213,7 +313,9 @@ export function RocketGame() {
     let previousPhase: Phase | null = null;
     const tick = (now: number) => {
       const g = gameRef.current;
-      const dt = lastFrameRef.current ? Math.min(0.033, (now - lastFrameRef.current) / 1000) : 0;
+      const dt = lastFrameRef.current
+        ? Math.min(0.033, (now - lastFrameRef.current) / 1000)
+        : 0;
       lastFrameRef.current = now;
       if (g.phase !== "paused") g.time += dt;
       if (g.phase === "playing") {
@@ -221,7 +323,10 @@ export function RocketGame() {
         g.y += g.vy * dt;
         const speed = Math.min(92, 67 + g.score * 1.5);
         g.traveled += speed * dt;
-        if (!g.obstacles.length || g.obstacles[g.obstacles.length - 1].x < WIDTH - SPACING) {
+        if (
+          !g.obstacles.length ||
+          g.obstacles[g.obstacles.length - 1].x < WIDTH - SPACING
+        ) {
           g.obstacles.push({ x: WIDTH + 2, gapY: randomGap(), passed: false });
         }
         for (const o of g.obstacles) {
@@ -234,26 +339,42 @@ export function RocketGame() {
             if (g.score > g.best) {
               g.best = g.score;
               setBest(g.best);
-              try { window.localStorage.setItem("rocket-run-best", String(g.best)); } catch { /* optional */ }
+              try {
+                window.localStorage.setItem("rocket-run-best", String(g.best));
+              } catch {
+                /* optional */
+              }
             }
           }
           const rLeft = ROCKET_X + 2;
           const rRight = ROCKET_X + ROCKET_W - 1;
           const rTop = g.y - 2;
           const rBottom = g.y + ROCKET_H + 1;
-          if (rRight > o.x && rLeft < o.x + OBSTACLE_WIDTH && (rTop < o.gapY - GAP / 2 || rBottom > o.gapY + GAP / 2)) {
-            g.phase = "over"; setPhase("over"); beep(110, 0.24);
+          if (
+            rRight > o.x &&
+            rLeft < o.x + OBSTACLE_WIDTH &&
+            (rTop < o.gapY - GAP / 2 || rBottom > o.gapY + GAP / 2)
+          ) {
+            g.phase = "over";
+            setPhase("over");
+            beep(110, 0.24);
           }
         }
-        g.obstacles = g.obstacles.filter(o => o.x + OBSTACLE_WIDTH > -5);
+        g.obstacles = g.obstacles.filter((o) => o.x + OBSTACLE_WIDTH > -5);
         if (g.y < -4 || g.y + ROCKET_H > FLOOR) {
           g.y = Math.max(-4, Math.min(g.y, FLOOR - ROCKET_H));
-          g.phase = "over"; setPhase("over"); beep(110, 0.24);
+          g.phase = "over";
+          setPhase("over");
+          beep(110, 0.24);
         }
       }
       if (g.phase !== "paused") {
-        for (const p of g.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }
-        g.particles = g.particles.filter(p => p.life > 0);
+        for (const p of g.particles) {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+        }
+        g.particles = g.particles.filter((p) => p.life > 0);
       }
       if (g.phase !== "paused" || g.phase !== previousPhase) draw(ctx, g);
       previousPhase = g.phase;
@@ -261,11 +382,17 @@ export function RocketGame() {
     };
     rafRef.current = requestAnimationFrame(tick);
     const onHidden = () => {
-      if (document.hidden && gameRef.current.phase === "playing") { gameRef.current.phase = "paused"; setPhase("paused"); }
+      if (document.hidden && gameRef.current.phase === "playing") {
+        gameRef.current.phase = "paused";
+        setPhase("paused");
+      }
       lastFrameRef.current = 0;
     };
     const onBlur = () => {
-      if (gameRef.current.phase === "playing") { gameRef.current.phase = "paused"; setPhase("paused"); }
+      if (gameRef.current.phase === "playing") {
+        gameRef.current.phase = "paused";
+        setPhase("paused");
+      }
       lastFrameRef.current = 0;
     };
     document.addEventListener("visibilitychange", onHidden);
@@ -284,13 +411,23 @@ export function RocketGame() {
       if (["Space", "ArrowUp", "KeyW"].includes(event.code)) {
         if (event.repeat) return;
         const target = event.target;
-        if (target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName))) return;
+        if (
+          target instanceof HTMLElement &&
+          (target.isContentEditable ||
+            ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName))
+        )
+          return;
         event.preventDefault();
         action();
       }
       if (event.code === "KeyP" || event.code === "Escape") {
         const target = event.target;
-        if (target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+        if (
+          target instanceof HTMLElement &&
+          (target.isContentEditable ||
+            ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+        )
+          return;
         pause();
       }
     };
@@ -301,23 +438,93 @@ export function RocketGame() {
   return (
     <div className="rocket-game">
       <div className="rocket-game-top">
-        <div className="rocket-game-indicator"><span className="rocket-game-pixel" /> 8-BIT ARCADE <span className="rocket-game-separator">/</span> ROCKET RUN</div>
-        <span className="rocket-game-chip">{phase === "playing" ? "IN FLIGHT" : phase === "paused" ? "PAUSED" : phase === "over" ? "CRASHED" : "READY"}</span>
+        <div className="rocket-game-indicator">
+          <span className="rocket-game-pixel" /> 8-BIT ARCADE{" "}
+          <span className="rocket-game-separator">/</span> ROCKET RUN
+        </div>
+        <span className="rocket-game-chip">
+          {phase === "playing"
+            ? "IN FLIGHT"
+            : phase === "paused"
+              ? "PAUSED"
+              : phase === "over"
+                ? "CRASHED"
+                : "READY"}
+        </span>
       </div>
       <div className="rocket-game-stage" tabIndex={-1} data-arcade-stage>
-        <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} role="img" aria-label="Pixel art rocket game. Guide a small astronaut on a rocket through openings between towers." onPointerDown={(e) => { e.preventDefault(); action(); }} />
+        <canvas
+          ref={canvasRef}
+          width={WIDTH}
+          height={HEIGHT}
+          role="img"
+          aria-label="Pixel art rocket game. Guide a small astronaut on a rocket through openings between towers."
+          onPointerDown={(e) => {
+            e.preventDefault();
+            action();
+          }}
+        />
       </div>
       <div className="rocket-game-scoreboard" aria-live="polite">
-        <div><span>CURRENT SCORE</span><strong>{String(score).padStart(2, "0")}</strong></div>
-        <div><span>PERSONAL BEST</span><strong>{String(best).padStart(2, "0")}</strong></div>
-        <div><span>MISSION</span><strong>KEEP FLYING</strong></div>
+        <div>
+          <span>CURRENT SCORE</span>
+          <strong>{String(score).padStart(2, "0")}</strong>
+        </div>
+        <div>
+          <span>PERSONAL BEST</span>
+          <strong>{String(best).padStart(2, "0")}</strong>
+        </div>
+        <div>
+          <span>MISSION</span>
+          <strong>KEEP FLYING</strong>
+        </div>
       </div>
       <div className="rocket-game-controls">
-        <button type="button" className="rocket-game-primary" onClick={action}>{phase === "over" ? <RotateCcw size={16}/> : phase === "paused" ? <Play size={16}/> : <ArrowUp size={16}/>} {phase === "over" ? "Retry" : phase === "ready" ? "Start Game" : phase === "paused" ? "Resume" : "Boost"}</button>
-        <button type="button" className="rocket-game-secondary" onClick={pause} disabled={phase === "ready" || phase === "over"} aria-label={phase === "paused" ? "Resume game" : "Pause game"}>{phase === "paused" ? <Play size={16}/> : <Pause size={16}/>} <span>{phase === "paused" ? "Resume" : "Pause"}</span></button>
-        <button type="button" className="rocket-game-secondary" onClick={() => { const next = !soundRef.current; soundRef.current = next; setSound(next); }} aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? <Volume2 size={16}/> : <VolumeX size={16}/>} <span>{sound ? "Sound On" : "Sound Off"}</span></button>
+        <button type="button" className="rocket-game-primary" onClick={action}>
+          {phase === "over" ? (
+            <RotateCcw size={16} />
+          ) : phase === "paused" ? (
+            <Play size={16} />
+          ) : (
+            <ArrowUp size={16} />
+          )}{" "}
+          {phase === "over"
+            ? "Retry"
+            : phase === "ready"
+              ? "Start Game"
+              : phase === "paused"
+                ? "Resume"
+                : "Boost"}
+        </button>
+        <button
+          type="button"
+          className="rocket-game-secondary"
+          onClick={pause}
+          disabled={phase === "ready" || phase === "over"}
+          aria-label={phase === "paused" ? "Resume game" : "Pause game"}
+        >
+          {phase === "paused" ? <Play size={16} /> : <Pause size={16} />}{" "}
+          <span>{phase === "paused" ? "Resume" : "Pause"}</span>
+        </button>
+        <button
+          type="button"
+          className="rocket-game-secondary"
+          onClick={() => {
+            const next = !soundRef.current;
+            soundRef.current = next;
+            setSound(next);
+          }}
+          aria-label={sound ? "Mute sound" : "Enable sound"}
+        >
+          {sound ? <Volume2 size={16} /> : <VolumeX size={16} />}{" "}
+          <span>{sound ? "Sound On" : "Sound Off"}</span>
+        </button>
       </div>
-      <p className="rocket-game-hint"><strong>HOW TO PLAY:</strong> Press <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd>, or tap the game to boost. Fly through the gaps without hitting the towers or the ground. Press <kbd>P</kbd> to pause.</p>
+      <p className="rocket-game-hint">
+        <strong>HOW TO PLAY:</strong> Press <kbd>SPACE</kbd> / <kbd>↑</kbd> /{" "}
+        <kbd>W</kbd>, or tap the game to boost. Fly through the gaps without
+        hitting the towers or the ground. Press <kbd>P</kbd> to pause.
+      </p>
     </div>
   );
 }

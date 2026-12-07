@@ -84,15 +84,20 @@ function iconSources(name: string): string[] {
   switch (name) {
     // CSS Next is not guaranteed to be published in the icon libraries yet.
     // Use maintained library CSS marks, never a local placeholder or dead URL.
-    case "CSS": return [devicon("css3"), simple("css3", 15)];
-    case "Canva": return [devicon("canva"), devicon("canva", "original")];
-    case "ChatGPT": return [simple("openai", 15), devicon("openai")];
-    case "Java": return [devicon("java")];
-    case "C#": return [devicon("csharp")];
-    case "VS Code": return [devicon("vscode")];
-    case "Grok": return [
-      "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/grok.svg",
-    ];
+    case "CSS":
+      return [devicon("css3"), simple("css3", 15)];
+    case "Canva":
+      return [devicon("canva"), devicon("canva", "original")];
+    case "ChatGPT":
+      return [simple("openai", 15), devicon("openai")];
+    case "Java":
+      return [devicon("java")];
+    case "C#":
+      return [devicon("csharp")];
+    case "VS Code":
+      return [devicon("vscode")];
+    case "Grok":
+      return ["https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/grok.svg"];
     default: {
       const slug = simpleIcons[name];
       return slug ? [simple(slug)] : [];

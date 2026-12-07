@@ -10,7 +10,11 @@ export const metadata: Metadata = {
 
 export default function GamePage() {
   return (
-    <InnerShell title={gameSettings.heading} description={gameSettings.description} eyebrow="PIXEL ARCADE">
+    <InnerShell
+      title={gameSettings.heading}
+      description={gameSettings.description}
+      eyebrow="PIXEL ARCADE"
+    >
       <section className="panel rocket-game-panel">
         <RocketGame />
       </section>

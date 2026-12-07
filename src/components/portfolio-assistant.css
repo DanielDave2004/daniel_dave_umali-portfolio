@@ -45,8 +45,14 @@
   background: var(--surface2);
 }
 
-.assistant-context strong { font-size: 12px; }
-.assistant-context p { margin: 4px 0 0; color: var(--sub); font-size: 11px; }
+.assistant-context strong {
+  font-size: 12px;
+}
+.assistant-context p {
+  margin: 4px 0 0;
+  color: var(--sub);
+  font-size: 11px;
+}
 .assistant-reset {
   margin-left: auto;
   display: grid;
@@ -58,8 +64,14 @@
   color: var(--sub);
   background: transparent;
 }
-.assistant-reset:hover:not(:disabled) { background: var(--hover); color: var(--text); }
-.assistant-reset:disabled { opacity: .4; cursor: default; }
+.assistant-reset:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+.assistant-reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 
 .assistant-messages {
   display: flex;
@@ -95,13 +107,15 @@
   color: var(--accentText);
 }
 
-.assistant-suggestions, .assistant-links {
+.assistant-suggestions,
+.assistant-links {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   flex-shrink: 0;
 }
-.assistant-suggestions button, .assistant-links a {
+.assistant-suggestions button,
+.assistant-links a {
   border: 1px solid var(--line);
   color: var(--text);
   background: var(--surface);
@@ -109,8 +123,13 @@
   padding: 7px 9px;
   font-size: 11px;
 }
-.assistant-suggestions button:hover, .assistant-links a:hover { background: var(--hover); }
-.assistant-links { margin-top: 10px; }
+.assistant-suggestions button:hover,
+.assistant-links a:hover {
+  background: var(--hover);
+}
+.assistant-links {
+  margin-top: 10px;
+}
 
 .assistant-form {
   display: flex;
@@ -140,7 +159,10 @@
   background: var(--accent);
   color: var(--accentText);
 }
-.assistant-form button:disabled { opacity: .45; cursor: not-allowed; }
+.assistant-form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 .assistant-note {
   margin: 0;
   padding: 0 16px 12px;
@@ -151,9 +173,20 @@
 }
 
 @media (max-width: 600px) {
-  .portfolio-modal-window.assistant-modal { height: min(580px, 100%); }
-  .assistant-form input { font-size: 16px; }
-  .assistant-context, .assistant-messages { padding: 12px; }
-  .assistant-form { padding-inline: 12px; }
-  .assistant-note { padding-inline: 12px; }
+  .portfolio-modal-window.assistant-modal {
+    height: min(580px, 100%);
+  }
+  .assistant-form input {
+    font-size: 16px;
+  }
+  .assistant-context,
+  .assistant-messages {
+    padding: 12px;
+  }
+  .assistant-form {
+    padding-inline: 12px;
+  }
+  .assistant-note {
+    padding-inline: 12px;
+  }
 }

@@ -5,8 +5,18 @@ import { useCallback, useState } from "react";
 import { BotMessageSquare } from "lucide-react";
 
 const PortfolioAssistantDialog = dynamic(
-  () => import("@/components/portfolio-assistant-dialog").then(module => module.PortfolioAssistantDialog),
-  { ssr: false, loading: () => <span className="assistant-loading" role="status">Loading assistant…</span> },
+  () =>
+    import("@/components/portfolio-assistant-dialog").then(
+      (module) => module.PortfolioAssistantDialog,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <span className="assistant-loading" role="status">
+        Loading assistant…
+      </span>
+    ),
+  },
 );
 
 export function PortfolioAssistantButton() {
@@ -16,7 +26,16 @@ export function PortfolioAssistantButton() {
 
   return (
     <>
-      <button type="button" className="icon-button assistant-trigger" title="AI Portfolio Assistant" aria-label="Open AI Portfolio Assistant" onClick={() => { setLoaded(true); setOpen(true); }}>
+      <button
+        type="button"
+        className="icon-button assistant-trigger"
+        title="AI Portfolio Assistant"
+        aria-label="Open AI Portfolio Assistant"
+        onClick={() => {
+          setLoaded(true);
+          setOpen(true);
+        }}
+      >
         <BotMessageSquare size={20} />
       </button>
       {loaded && <PortfolioAssistantDialog open={open} onClose={close} />}
