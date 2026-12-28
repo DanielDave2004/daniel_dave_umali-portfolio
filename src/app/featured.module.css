@@ -1,0 +1,27 @@
+.featured > :global(.section-heading) {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.featured > :last-child {
+  margin-bottom: 0;
+}
+.featured .viewAll {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 5px;
+  gap: 7px;
+}
+.viewAll:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .extra {
+    display: none;
+  }
+  .featured .viewAll {
+    padding: 0 9px;
+    gap: 5px;
+  }
+}

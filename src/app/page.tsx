@@ -5,6 +5,7 @@ import { ContactEmailModalButton } from "@/components/contact-email-modal";
 import { media } from "@/data/media";
 import { SiteHeader, SiteSidebar } from "@/components/inner-shell";
 
+import styles from "./featured.module.css";
 import { FeaturedProjects } from "@/components/project-directory";
 import { useState } from "react";
 import {
@@ -197,12 +198,27 @@ export default function OverviewPage() {
             </div>
           </section>
 
-          <section className="content-panel panel" id="projects">
-            <Heading kicker="02 / SELECTED WORK" title="Featured Projects" />
+          <section
+            className={`content-panel panel ${styles.featured}`}
+            id="projects"
+          >
+            <Heading
+              kicker="02 / SELECTED WORK"
+              title="Featured Projects"
+              right={
+                <Link
+                  className={`button button-outline ${styles.viewAll}`}
+                  href="/projects"
+                  aria-label="View All Projects"
+                >
+                  <span>
+                    View All<span className={styles.extra}> Projects</span>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              }
+            />
             <FeaturedProjects />
-            <Link className="button button-outline" href="/projects">
-              View All Projects <ArrowRight size={16} />
-            </Link>
           </section>
 
           <section className="content-panel panel" id="skills">
