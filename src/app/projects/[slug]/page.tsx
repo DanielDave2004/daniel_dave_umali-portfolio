@@ -1,5 +1,5 @@
 import { ProjectImageGallery } from "@/components/project-image-gallery";
-import { TechStack } from "@/components/tech-logo";
+import { TechItem, TechStack } from "@/components/tech-logo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -8,10 +8,77 @@ import {
   CheckCircle2,
   Github,
   ExternalLink,
+  FileJson,
+  FolderOpen,
+  LockKeyhole,
+  Share2,
+  Headphones,
+  Music,
+  Library,
+  AudioLines,
+  Video,
+  Database,
+  Cable,
+  Coffee,
+  Hammer,
+  type LucideIcon,
 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { InnerShell, PageSection } from "@/components/inner-shell";
 import styles from "./detail.module.css";
+
+// Only these detail pages display implementation and build tools.
+const appTools: Record<string, readonly [string, LucideIcon][]> = {
+  notefy: [
+    ["JSON", FileJson],
+    ["Path Provider", FolderOpen],
+    ["Cryptography", LockKeyhole],
+    ["Share Plus", Share2],
+  ],
+  "music-vault": [
+    ["Just Audio", Headphones],
+    ["Just Audio Background", Music],
+    ["Audio Service", AudioLines],
+    ["On Audio Query", Library],
+  ],
+  mytube: [
+    ["Video Player", Video],
+    ["Java", Coffee],
+    ["Android MediaStore", Database],
+    ["MethodChannel", Cable],
+  ],
+};
+
+function ProjectStack({
+  project,
+}: {
+  project: (typeof portfolio.projects)[number];
+}) {
+  const tools = appTools[project.slug];
+  if (!tools) return <TechStack items={project.stack} />;
+  return (
+    <div className="tech-grid">
+      {project.stack.map((name) => (
+        <TechItem key={name} name={name} />
+      ))}
+      {tools.map(([name, Icon]) => (
+        <span className="tech-item" key={name}>
+          <span className="tech-icon-wrap" aria-hidden="true">
+            <Icon size={18} strokeWidth={1.8} />
+          </span>
+          <span className="tech-item__label">{name}</span>
+        </span>
+      ))}
+      <TechItem name="GitHub Actions" />
+      <span className="tech-item">
+        <span className="tech-icon-wrap" aria-hidden="true">
+          <Hammer size={18} strokeWidth={1.8} />
+        </span>
+        <span className="tech-item__label">Gradle</span>
+      </span>
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return portfolio.projects.map((p) => ({ slug: p.slug }));
@@ -119,7 +186,7 @@ export default async function ProjectDetail({
         </PageSection>
       </div>
       <PageSection title="Tech Stack">
-        <TechStack items={p.stack} />
+        <ProjectStack project={p} />
       </PageSection>
       <div className="back-strip">
         <Link href="/projects">
