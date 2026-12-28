@@ -8,25 +8,16 @@ export const collections = [
     slug: "academic",
     category: "Academic Projects",
     title: "Academic",
-    description:
-      "Research, testing and documentation for Candelaria’s waste collection system.",
-    tags: ["Research", "Testing"],
   },
   {
     slug: "mobile",
     category: "Mobile Applications",
     title: "Mobile Applications",
-    description:
-      "Offline Android apps for taking notes, listening to music and watching videos.",
-    tags: ["Flutter", "Dart"],
   },
   {
     slug: "web",
     category: "Web Applications",
     title: "Web Applications",
-    description:
-      "AI tools for creating ID photos and turning study materials into quizzes.",
-    tags: ["React", "FastAPI"],
   },
 ] as const;
 
@@ -131,14 +122,8 @@ export function ProjectCollections() {
             </div>
             <h3>{item.title}</h3>
             <Illustration slug={item.slug} />
-            <p>{item.description}</p>
-            <div className={styles.tags}>
-              {item.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
             <div className={styles.action}>
-              Explore collection <ArrowUpRight size={16} />
+              Explore Collection <ArrowUpRight size={16} />
             </div>
           </Link>
         );
