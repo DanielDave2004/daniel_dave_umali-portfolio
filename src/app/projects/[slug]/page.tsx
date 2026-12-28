@@ -49,15 +49,6 @@ export default async function ProjectDetail({
         className={styles.intro}
         data-mobile-app={p.category === "Mobile Applications"}
       >
-        {p.gallery.length > 0 && (
-          <PageSection title="Project Screenshots">
-            <ProjectImageGallery
-              title={p.name}
-              images={p.gallery}
-              isExample={p.imagesAreExamples}
-            />
-          </PageSection>
-        )}
         <PageSection title="Project Overview">
           <p className="inner-body-text">{p.description}</p>
           <div className={styles.actions}>
@@ -95,6 +86,15 @@ export default async function ProjectDetail({
             )}
           </dl>
         </PageSection>
+        {p.gallery.length > 0 && (
+          <PageSection title="Project Screenshots">
+            <ProjectImageGallery
+              title={p.name}
+              images={p.gallery}
+              isExample={p.imagesAreExamples}
+            />
+          </PageSection>
+        )}
       </div>
       <div className={styles.details}>
         <PageSection title="Key Features">

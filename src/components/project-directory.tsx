@@ -44,7 +44,7 @@ function ProjectCards({ projects }: { projects: Project[] }) {
                 src={project.coverImage}
                 alt=""
                 fill
-                sizes="(max-width: 640px) 94vw, (max-width: 960px) 45vw, 380px"
+                sizes="(max-width: 1100px) 96vw, min(calc(100vw - 320px), 1080px)"
               />
             </Link>
             <div className={styles.body}>
