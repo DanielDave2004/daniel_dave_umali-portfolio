@@ -1,0 +1,81 @@
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions a {
+  min-height: 38px;
+}
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: baseline;
+  gap: 10px;
+}
+.facts dt {
+  font-size: 11px;
+  color: var(--sub);
+}
+.facts dd {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  column-gap: 15px;
+}
+.details li svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.details li:first-child {
+  padding-top: 0;
+}
+.details li:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 600px) {
+  .actions a {
+    flex: 1;
+    min-height: 42px;
+    padding-inline: 6px;
+  }
+}
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 355px), 1fr));
+  column-gap: 15px;
+}
+.intro > section {
+  min-width: 0;
+}
+.intro :global(.project-gallery-thumbnails) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+.intro :global(.project-gallery-thumbnails) button {
+  min-width: 0;
+  width: 15%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--surface2);
+}
+.intro[data-mobile-app="true"] :global(.project-gallery-feature) {
+  aspect-ratio: auto;
+  height: clamp(245px, 37vh, 340px);
+}
+.intro[data-mobile-app="true"] :global(.project-gallery-thumbnails) button {
+  width: 48px;
+  height: 54px;
+}

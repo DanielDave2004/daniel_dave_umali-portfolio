@@ -6,6 +6,7 @@ import { PortfolioAssistantButton } from "@/components/portfolio-assistant";
 import { useState, type ReactNode } from "react";
 import { usePortfolioTheme } from "@/components/use-portfolio-theme";
 import Link from "next/link";
+import styles from "./breadcrumb.module.css";
 import { usePathname } from "next/navigation";
 import {
   Activity,
@@ -199,17 +200,23 @@ export function InnerShell({
           path={path}
         />
         <main className="main-column inner-main">
+          <nav aria-label="Breadcrumb" className={styles.trail}>
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            {path.startsWith("/projects/") && (
+              <>
+                <Link href="/projects">Projects</Link>
+                <span aria-hidden="true">/</span>
+              </>
+            )}
+            <strong aria-current="page">{title}</strong>
+          </nav>
           <div className="inner-page-heading panel">
             <div className="inner-heading-cover" aria-hidden="true" />
             <div className="inner-heading-body">
               <span className="eyebrow">{eyebrow}</span>
               <h1>{title}</h1>
               <p>{description}</p>
-              <div className="inner-breadcrumb">
-                <Link href="/">Home</Link>
-                <span>/</span>
-                <strong>{title}</strong>
-              </div>
             </div>
           </div>
           {children}

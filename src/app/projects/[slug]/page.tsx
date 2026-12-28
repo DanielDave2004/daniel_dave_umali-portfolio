@@ -6,11 +6,13 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
-  CalendarDays,
-  UserRound,
+  Github,
+  ExternalLink,
 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { InnerShell, PageSection } from "@/components/inner-shell";
+import styles from "./detail.module.css";
+
 export function generateStaticParams() {
   return portfolio.projects.map((p) => ({ slug: p.slug }));
 }
@@ -39,79 +41,86 @@ export default async function ProjectDetail({
   if (!p) notFound();
   return (
     <InnerShell
-      title={p.title}
+      title={p.name}
       eyebrow="PROJECT DETAILS"
-      description={p.status + " · " + p.stack.slice(0, 3).join(" · ")}
+      description={p.title.replace(p.name + " – ", "")}
     >
-      <PageSection title="Project Overview" label="THE WORK">
-        <p className="inner-body-text">{p.description}</p>
-        <div
-          className="case-facts"
-          style={
-            p.duration
-              ? undefined
-              : { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }
-          }
-        >
-          {p.duration && (
+      <div
+        className={styles.intro}
+        data-mobile-app={p.category === "Mobile Applications"}
+      >
+        {p.gallery.length > 0 && (
+          <PageSection title="Project Screenshots">
+            <ProjectImageGallery
+              title={p.name}
+              images={p.gallery}
+              isExample={p.imagesAreExamples}
+            />
+          </PageSection>
+        )}
+        <PageSection title="Project Overview">
+          <p className="inner-body-text">{p.description}</p>
+          <div className={styles.actions}>
+            <a
+              className="button button-primary"
+              href={p.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink size={15} /> Live Demo
+            </a>
+            <a
+              className="button button-outline"
+              href={p.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={15} /> GitHub
+            </a>
+          </div>
+          <dl className={styles.facts}>
             <div>
-              <CalendarDays size={17} />
-              <span>Timeline</span>
-              <strong>{p.duration}</strong>
+              <dt>My Role</dt>
+              <dd>{p.role}</dd>
             </div>
-          )}
-          <div>
-            <UserRound size={17} />
-            <span>My Role</span>
-            <strong>{p.role}</strong>
-          </div>
-          <div>
-            <CheckCircle2 size={17} />
-            <span>Project Type</span>
-            <strong>{p.status}</strong>
-          </div>
-        </div>
-      </PageSection>
-      <PageSection title="Key Features">
-        <ul className="clean-points">
-          {p.features.map((feature) => (
-            <li key={feature}>
-              <CheckCircle2 size={17} />
-              {feature}
-            </li>
-          ))}
-        </ul>
-      </PageSection>
-      <PageSection title="My Contributions">
-        <ul className="clean-points">
-          {p.highlights.map((h) => (
-            <li key={h}>
-              <CheckCircle2 size={17} />
-              {h}
-            </li>
-          ))}
-        </ul>
-      </PageSection>
+            <div>
+              <dt>Project Type</dt>
+              <dd>{p.status}</dd>
+            </div>
+            {p.duration && (
+              <div>
+                <dt>Timeline</dt>
+                <dd>{p.duration}</dd>
+              </div>
+            )}
+          </dl>
+        </PageSection>
+      </div>
+      <div className={styles.details}>
+        <PageSection title="Key Features">
+          <ul className="clean-points">
+            {p.features.map((feature) => (
+              <li key={feature}>
+                <CheckCircle2 size={17} />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </PageSection>
+        <PageSection title="My Contributions">
+          <ul className="clean-points">
+            {p.highlights.map((h) => (
+              <li key={h}>
+                <CheckCircle2 size={17} />
+                {h}
+              </li>
+            ))}
+          </ul>
+        </PageSection>
+      </div>
       <PageSection title="Tech Stack">
         <TechStack items={p.stack} />
       </PageSection>
-      {p.gallery.length > 0 && (
-        <PageSection title="Project Screenshots" label="IMAGE GALLERY">
-          <ProjectImageGallery
-            title={p.title}
-            images={p.gallery}
-            isExample={p.imagesAreExamples}
-          />
-        </PageSection>
-      )}
-      <div className="portfolio-modal-actions project-resource-links">
-        <a href={p.githubUrl} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-        <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-          Live Demo
-        </a>
-      </div>
       <div className="back-strip">
         <Link href="/projects">
           <ArrowLeft size={16} /> All Projects
