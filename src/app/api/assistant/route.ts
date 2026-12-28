@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { assistantFacts } from "@/data/assistant-facts";
+import { assistantFacts, localFacts } from "@/data/assistant-facts";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -16,12 +16,6 @@ export async function POST(request: Request) {
   }
   const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL;
-  if (!apiKey || !model || !/^[a-zA-Z0-9._-]+$/.test(model)) {
-    return NextResponse.json(
-      { error: "The assistant is not configured yet." },
-      { status: 503 },
-    );
-  }
   if (Number(request.headers.get("content-length")) > 4096) {
     return NextResponse.json(
       { error: "Question is too long." },
@@ -42,6 +36,15 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+
+  function respond(facts: typeof assistantFacts) {
+    return NextResponse.json({
+      answer: facts.length ? facts.map((f) => f.text).join("\n\n") : fallback,
+      links: [...new Set(facts.map((f) => f.href))],
+    });
+  }
+  if (!apiKey || !model || !/^[a-zA-Z0-9._-]+$/.test(model))
+    return respond(localFacts(question));
 
   // Best-effort, per-instance throttling. Use a shared limiter for production-wide quotas.
   const now = Date.now();
@@ -110,17 +113,7 @@ export async function POST(request: Request) {
         }),
       },
     );
-    if (!response.ok) {
-      return NextResponse.json(
-        {
-          error:
-            response.status === 429
-              ? "AI usage limit reached. Try again later."
-              : "The AI service is temporarily unavailable.",
-        },
-        { status: response.status === 429 ? 429 : 502 },
-      );
-    }
+    if (!response.ok) return respond(localFacts(question));
     const result = await response.json();
     const text = result.candidates?.[0]?.content?.parts
       ?.filter((part: { thought?: boolean }) => !part.thought)
@@ -139,18 +132,9 @@ export async function POST(request: Request) {
       throw new Error("Invalid fact selection");
     }
     const facts = assistantFacts.filter((fact) => selected.includes(fact.id));
-    // Never forward model-generated prose to the browser.
-    return NextResponse.json({
-      answer: facts.length
-        ? facts.map((fact) => fact.text).join("\n\n")
-        : fallback,
-      links: [...new Set(facts.map((fact) => fact.href))],
-    });
+    return respond(facts);
   } catch {
-    return NextResponse.json(
-      { error: "The assistant could not answer right now. Please try again." },
-      { status: 502 },
-    );
+    return respond(localFacts(question));
   } finally {
     inFlight -= 1;
   }

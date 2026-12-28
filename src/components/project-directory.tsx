@@ -1,49 +1,142 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { TechStack } from "@/components/tech-logo";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ExternalLink, Github, Search } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
+import { siteContent } from "@/data/site-content";
+import styles from "./project-directory.module.css";
 
-const categories = ["All", "Development", "Academic"];
+type Project = (typeof portfolio.projects)[number];
+
+const summaries: Record<string, string> = {
+  "greenway-smart-waste-management":
+    "Residents in Candelaria can check collection schedules and track waste trucks in real time.",
+  "idframe-studio":
+    "Turn a casual photo into a formal ID portrait and export a printable photo sheet.",
+  knovara:
+    "Turn class documents into AI quizzes, practice with a timer and review your scores.",
+};
+
+const categories = [
+  "All Projects",
+  "Web Applications",
+  "Mobile Applications",
+  "Academic Projects",
+];
+
+const featured = portfolio.projects.filter((project) =>
+  siteContent.featuredProjectSlugs.includes(project.slug),
+);
+
+function ProjectCards({ projects }: { projects: Project[] }) {
+  return (
+    <div className={styles.grid}>
+      {projects.map((project) => {
+        const href = "/projects/" + project.slug;
+        const mobile = project.category === "Mobile Applications";
+        return (
+          <article className={styles.card} key={project.slug}>
+            <Link
+              href={href}
+              className={styles.cover}
+              aria-label={"View " + project.name}
+            >
+              <Image
+                src={project.coverImage}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 94vw, (max-width: 960px) 45vw, 380px"
+              />
+            </Link>
+            <div className={styles.body}>
+              <span className={styles.kind}>
+                {mobile
+                  ? "Android App"
+                  : project.category === "Academic Projects"
+                    ? "Academic Thesis"
+                    : "Web App"}
+              </span>
+              <h3>
+                <Link href={href}>{project.name}</Link>
+              </h3>
+              <p>{summaries[project.slug] ?? project.description}</p>
+              <div className={styles.stack}>
+                {project.stack.slice(0, 3).join(" · ")}
+              </div>
+              <div className={styles.links}>
+                <Link href={href}>
+                  View Project <ArrowRight size={13} />
+                </Link>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink size={13} /> Live Demo
+                </a>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={13} /> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+export function FeaturedProjects() {
+  return <ProjectCards projects={featured} />;
+}
 
 export function ProjectDirectory() {
   const [term, setTerm] = useState("");
-  const [filter, setFilter] = useState("All");
-  const items = useMemo(
-    () =>
-      portfolio.projects.filter((project) => {
-        const category =
-          filter === "All" ||
-          (filter === "Development"
-            ? project.category.includes("WEB")
-            : !project.category.includes("WEB"));
-        const searchable = `${project.title} ${project.description} ${project.stack.join(" ")}`;
-        return (
-          category && searchable.toLowerCase().includes(term.toLowerCase())
-        );
-      }),
-    [term, filter],
-  );
+  const [filter, setFilter] = useState(categories[0]);
+  const query = term.trim().toLowerCase();
+  const matches = portfolio.projects.filter((project) => {
+    const searchable = [
+      project.title,
+      ...project.features,
+      project.description,
+      project.category,
+      ...project.stack,
+    ].join(" ");
+    return (
+      (filter === categories[0] || filter === project.category) &&
+      searchable.toLowerCase().includes(query)
+    );
+  });
 
   return (
     <>
-      <div className="directory-toolbar">
-        <div className="directory-search">
+      <div className={styles.toolbar}>
+        <label className="directory-search">
           <Search size={17} />
           <input
+            type="search"
             aria-label="Search projects"
             placeholder="Search Projects or Technologies"
             value={term}
             onChange={(event) => setTerm(event.target.value)}
           />
-        </div>
-        <div className="directory-filters">
+        </label>
+        <div
+          className={styles.filters}
+          role="group"
+          aria-label="Project category"
+        >
           {categories.map((category) => (
             <button
+              type="button"
               key={category}
-              className={filter === category ? "active" : ""}
+              aria-pressed={filter === category}
               onClick={() => setFilter(category)}
             >
               {category}
@@ -51,41 +144,13 @@ export function ProjectDirectory() {
           ))}
         </div>
       </div>
-      <div className="directory-list">
-        {items.map((project) => (
-          <Link
-            href={`/projects/${project.slug}`}
-            key={project.slug}
-            className="directory-project panel"
-          >
-            <div className="directory-project-preview">
-              <img
-                src={project.coverImage}
-                alt={`${project.title} preview`}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="directory-project-content">
-              <div className="directory-meta">
-                <span>{project.category}</span>
-                <span>{project.status}</span>
-              </div>
-              <h2>{project.title}</h2>
-              <p>{project.description}</p>
-              <TechStack items={project.stack} />
-              <span className="directory-view">
-                View Project <ArrowUpRight size={16} />
-              </span>
-            </div>
-          </Link>
-        ))}
-        {items.length === 0 && (
-          <div className="panel empty-state">
-            No projects found. Try another keyword or category.
-          </div>
-        )}
-      </div>
+      {matches.length ? (
+        <ProjectCards projects={matches} />
+      ) : (
+        <div role="status" className="panel empty-state">
+          No projects match your search and category.
+        </div>
+      )}
     </>
   );
 }

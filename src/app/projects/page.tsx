@@ -3,7 +3,7 @@ import { ProjectDirectory } from "@/components/project-directory";
 export const metadata = {
   title: "Projects | Daniel Dave M. Umali",
   description:
-    "Explore Daniel Dave Umali’s academic and personal software projects, including Greenway, Knovara, and IDFrame Studio.",
+    "Explore Daniel Dave Umali’s web applications, Android apps and academic projects.",
   alternates: { canonical: "/projects" },
 };
 export default function ProjectsPage() {
@@ -11,7 +11,7 @@ export default function ProjectsPage() {
     <InnerShell
       title="Projects"
       eyebrow="SELECTED WORK"
-      description="Browse my development, academic, and personal projects. Open any project to view its own page, background, technologies, and contributions."
+      description="Explore my web applications, Android apps and academic work."
     >
       <ProjectDirectory />
     </InnerShell>

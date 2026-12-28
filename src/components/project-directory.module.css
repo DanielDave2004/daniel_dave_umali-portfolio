@@ -1,0 +1,123 @@
+.toolbar,
+.filters,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.toolbar {
+  margin-bottom: 16px;
+  justify-content: space-between;
+}
+.toolbar label {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.toolbar input {
+  min-width: 0;
+}
+.filters button,
+.links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.filters button:hover,
+.links a:hover {
+  background: var(--hover);
+}
+.filters button[aria-pressed="true"],
+.links a:first-child {
+  background: var(--text);
+  color: var(--surface);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cover {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+}
+.cover img {
+  object-fit: contain;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+  gap: 8px;
+}
+.kind,
+.stack {
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 600;
+}
+.body h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+.body p {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.6;
+  margin: 0 0 6px;
+}
+.stack {
+  margin-top: auto;
+}
+.links {
+  gap: 5px;
+  margin-top: 6px;
+}
+.links a {
+  flex: 1 0 auto;
+}
+@media (max-width: 560px) {
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .body {
+    padding: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .links a,
+  .filters button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 370px) {
+  .links a:first-child {
+    flex-basis: 100%;
+  }
+}

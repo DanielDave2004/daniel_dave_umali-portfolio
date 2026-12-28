@@ -12,6 +12,7 @@ const suggestions = [
   "Is he seeking OJT?",
 ];
 const labels: Record<string, string> = {
+  "/projects": "All Projects",
   "/about": "About Me",
   "/skills": "Tech Stack",
   "/education": "Education",
@@ -111,7 +112,7 @@ export function PortfolioAssistantDialog({
           aria-label="Conversation"
         >
           <div className="assistant-bubble assistant-bubble--assistant">
-            Hi! Ask me about Daniel's education, projects, skills, or
+            Hi! Ask me about Daniel’s education, projects, skills, or
             professional background.
           </div>
           {!messages.length && (

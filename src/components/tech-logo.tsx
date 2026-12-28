@@ -37,6 +37,7 @@ const simpleIcons: Record<string, string> = {
   WordPress: "wordpress",
   Git: "git",
   GitHub: "github",
+  "GitHub Actions": "githubactions",
   Vercel: "vercel",
   Netlify: "netlify",
   "Google Gemini": "googlegemini",

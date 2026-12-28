@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   CalendarDays,
-  Code2,
   UserRound,
 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
@@ -42,23 +41,25 @@ export default async function ProjectDetail({
     <InnerShell
       title={p.title}
       eyebrow="PROJECT DETAILS"
-      description={p.description}
+      description={p.status + " · " + p.stack.slice(0, 3).join(" · ")}
     >
-      <PageSection title="Project Screenshots" label="IMAGE GALLERY">
-        <ProjectImageGallery
-          title={p.title}
-          images={p.gallery}
-          isExample={p.imagesAreExamples}
-        />
-      </PageSection>
       <PageSection title="Project Overview" label="THE WORK">
         <p className="inner-body-text">{p.description}</p>
-        <div className="case-facts">
-          <div>
-            <CalendarDays size={17} />
-            <span>Timeline</span>
-            <strong>{p.duration}</strong>
-          </div>
+        <div
+          className="case-facts"
+          style={
+            p.duration
+              ? undefined
+              : { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }
+          }
+        >
+          {p.duration && (
+            <div>
+              <CalendarDays size={17} />
+              <span>Timeline</span>
+              <strong>{p.duration}</strong>
+            </div>
+          )}
           <div>
             <UserRound size={17} />
             <span>My Role</span>
@@ -71,7 +72,17 @@ export default async function ProjectDetail({
           </div>
         </div>
       </PageSection>
-      <PageSection title="Key Contributions" label="HIGHLIGHTS">
+      <PageSection title="Key Features">
+        <ul className="clean-points">
+          {p.features.map((feature) => (
+            <li key={feature}>
+              <CheckCircle2 size={17} />
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </PageSection>
+      <PageSection title="My Contributions">
         <ul className="clean-points">
           {p.highlights.map((h) => (
             <li key={h}>
@@ -81,46 +92,43 @@ export default async function ProjectDetail({
           ))}
         </ul>
       </PageSection>
-      <PageSection title="Technologies & Methods" label="TOOLS">
+      <PageSection title="Tech Stack">
         <TechStack items={p.stack} />
       </PageSection>
-      {(p.challenges.length > 0 || p.results.length > 0) && (
-        <PageSection title="Challenges & Outcomes" label="REFLECTION">
-          {p.challenges.map((t) => (
-            <p key={t} className="inner-body-text">
-              Challenge: {t}
-            </p>
-          ))}
-          {p.results.map((t) => (
-            <p key={t} className="inner-body-text">
-              Outcome: {t}
-            </p>
-          ))}
+      {p.video && (
+        <PageSection
+          title={
+            p.video.endsWith("/demo.mp4") ? "Project Demo" : "Video Walkthrough"
+          }
+        >
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={p.coverImage}
+            aria-label={p.name + " demonstration"}
+            style={{ width: "100%", aspectRatio: "16 / 9", display: "block" }}
+            src={p.video}
+          />
         </PageSection>
       )}
-      {(p.githubUrl || p.liveUrl || p.documentationUrl) && (
-        <div className="portfolio-modal-actions project-resource-links">
-          {p.githubUrl && (
-            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          )}
-          {p.liveUrl && (
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-              Live Demo
-            </a>
-          )}
-          {p.documentationUrl && (
-            <a
-              href={p.documentationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Documentation
-            </a>
-          )}
-        </div>
+      {p.gallery.length > 0 && (
+        <PageSection title="Project Screenshots" label="IMAGE GALLERY">
+          <ProjectImageGallery
+            title={p.title}
+            images={p.gallery}
+            isExample={p.imagesAreExamples}
+          />
+        </PageSection>
       )}
+      <div className="portfolio-modal-actions project-resource-links">
+        <a href={p.githubUrl} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+          Live Demo
+        </a>
+      </div>
       <div className="back-strip">
         <Link href="/projects">
           <ArrowLeft size={16} /> All Projects
