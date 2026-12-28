@@ -300,7 +300,7 @@ export const portfolio = {
       gallery: [],
       imagesAreExamples: false,
       githubUrl: "https://github.com/DanielDave2004/music_vault",
-      liveUrl: "https://music-vault-android.vercel.app/#how-it-works",
+      liveUrl: "https://music-vault-android.vercel.app/",
       status: "Portfolio Demo",
       role: "Developer",
       duration: "",

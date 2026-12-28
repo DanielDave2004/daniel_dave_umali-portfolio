@@ -23,7 +23,7 @@ I build web applications and offline Android apps. This repository contains the 
   <a href="https://knovara-web.vercel.app"><img width="32%" src="public/projects/knovara.webp" alt="Knovara student workspace"></a>
   <br>
   <a href="https://notefy-android.vercel.app/"><img width="32%" src="public/projects/notefy.webp" alt="Notefy notes grid"></a>
-  <a href="https://music-vault-android.vercel.app/#how-it-works"><img width="32%" src="public/projects/music-vault.webp" alt="Music Vault audio library"></a>
+  <a href="https://music-vault-android.vercel.app/"><img width="32%" src="public/projects/music-vault.webp" alt="Music Vault audio library"></a>
   <a href="https://mytube-android.vercel.app/"><img width="32%" src="public/projects/mytube.webp" alt="MyTube video library"></a>
 </p>
 
@@ -33,7 +33,7 @@ I build web applications and offline Android apps. This repository contains the 
 | **IDFrame Studio** | Built tools for framing portraits and exporting printable ID photo sheets. | React, FastAPI, Cloudflare Workers AI | [Demo](https://idframe-studio-web.pages.dev) · [Code](https://github.com/DanielDave2004/idframe-studio) |
 | **Knovara** | Built a document library that turns study materials into quizzes with explanations and score tracking. | React, FastAPI, Supabase | [Demo](https://knovara-web.vercel.app) · [Code](https://github.com/DanielDave2004/knovara) |
 | **Notefy** | Added rich-text editing, note locking, and offline backups. | Flutter, Dart | [Android](https://notefy-android.vercel.app/) · [Code](https://github.com/DanielDave2004/notefy) |
-| **Music Vault** | Built a local music library with playlists, background playback, and metadata editing. | Flutter, Dart | [Android](https://music-vault-android.vercel.app/#how-it-works) · [Code](https://github.com/DanielDave2004/music_vault) |
+| **Music Vault** | Built a local music library with playlists, background playback, and metadata editing. | Flutter, Dart | [Android](https://music-vault-android.vercel.app/) · [Code](https://github.com/DanielDave2004/music_vault) |
 | **MyTube** | Built folder navigation and playback controls for videos stored on Android. | Flutter, Dart | [Android](https://mytube-android.vercel.app/) · [Code](https://github.com/DanielDave2004/mytube) |
 
 ## Inside the portfolio
