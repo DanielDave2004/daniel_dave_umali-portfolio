@@ -3,7 +3,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 2px 9px;
-  margin: 0 2px 12px;
+  margin: 16px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
   font-size: 12px;
   line-height: 1.5;
   color: var(--sub);
@@ -25,8 +27,3 @@
   color: var(--muted);
 }
 
-:global(.inner-heading-body) > .trail {
-  margin: 16px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}

@@ -214,14 +214,13 @@ export function InnerShell({
           path={path}
         />
         <main className="main-column inner-main">
-          {!isProject && breadcrumb}
           <div className="inner-page-heading panel">
             <div className="inner-heading-cover" aria-hidden="true" />
             <div className="inner-heading-body">
               <span className="eyebrow">{eyebrow}</span>
               <h1>{title}</h1>
               <p>{description}</p>
-              {isProject && breadcrumb}
+              {breadcrumb}
             </div>
           </div>
           {children}
