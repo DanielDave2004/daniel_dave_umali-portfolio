@@ -136,7 +136,6 @@ export const portfolio = {
       number: "01",
       name: "GreenWay",
       category: "Academic Projects",
-      video: "/projects/greenway.mp4",
       features: [
         "Collection schedules and live truck tracking",
         "Separate dashboards for administrators, residents and collectors",
@@ -187,7 +186,6 @@ export const portfolio = {
       number: "02",
       name: "IDFrame Studio",
       category: "Web Applications",
-      video: "/projects/idframe/demo.mp4",
       features: [
         "AI-generated formal portraits from uploaded photos",
         "Face alignment, cropping and zoom controls",
@@ -242,7 +240,6 @@ export const portfolio = {
       number: "03",
       name: "Knovara",
       category: "Web Applications",
-      video: "/projects/knovara/demo.mp4",
       features: [
         "Private document library for PDF, DOCX and PPTX files",
         "AI-generated quizzes based on uploaded material",
@@ -277,7 +274,6 @@ export const portfolio = {
       imagesAreExamples: false,
       githubUrl: "https://github.com/DanielDave2004/notefy",
       liveUrl: "https://notefy-android.vercel.app/",
-      video: "/projects/notefy.mp4",
       status: "Portfolio Demo",
       role: "Developer",
       duration: "",
@@ -305,7 +301,6 @@ export const portfolio = {
       imagesAreExamples: false,
       githubUrl: "https://github.com/DanielDave2004/music_vault",
       liveUrl: "https://music-vault-android.vercel.app/#how-it-works",
-      video: "/projects/music-vault.mp4",
       status: "Portfolio Demo",
       role: "Developer",
       duration: "",
@@ -333,7 +328,6 @@ export const portfolio = {
       imagesAreExamples: false,
       githubUrl: "https://github.com/DanielDave2004/mytube",
       liveUrl: "https://mytube-android.vercel.app/",
-      video: "/projects/mytube.mp4",
       status: "Portfolio Demo",
       role: "Developer",
       duration: "",

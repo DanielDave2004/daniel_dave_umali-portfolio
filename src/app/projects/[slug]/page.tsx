@@ -95,23 +95,6 @@ export default async function ProjectDetail({
       <PageSection title="Tech Stack">
         <TechStack items={p.stack} />
       </PageSection>
-      {p.video && (
-        <PageSection
-          title={
-            p.video.endsWith("/demo.mp4") ? "Project Demo" : "Video Walkthrough"
-          }
-        >
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster={p.coverImage}
-            aria-label={p.name + " demonstration"}
-            style={{ width: "100%", aspectRatio: "16 / 9", display: "block" }}
-            src={p.video}
-          />
-        </PageSection>
-      )}
       {p.gallery.length > 0 && (
         <PageSection title="Project Screenshots" label="IMAGE GALLERY">
           <ProjectImageGallery
