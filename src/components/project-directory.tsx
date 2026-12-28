@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ExternalLink, Github, Search } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { siteContent } from "@/data/site-content";
+import { collections } from "./project-collections";
+import { useSearchParams } from "next/navigation";
 import styles from "./project-directory.module.css";
 
 type Project = (typeof portfolio.projects)[number];
@@ -25,10 +26,6 @@ const categories = [
   "Mobile Applications",
   "Academic Projects",
 ];
-
-const featured = portfolio.projects.filter((project) =>
-  siteContent.featuredProjectSlugs.includes(project.slug),
-);
 
 function ProjectCards({ projects }: { projects: Project[] }) {
   return (
@@ -92,13 +89,19 @@ function ProjectCards({ projects }: { projects: Project[] }) {
   );
 }
 
-export function FeaturedProjects() {
-  return <ProjectCards projects={featured} />;
-}
-
 export function ProjectDirectory() {
   const [term, setTerm] = useState("");
-  const [filter, setFilter] = useState(categories[0]);
+  const params = useSearchParams();
+  const filter =
+    collections.find((item) => item.slug === params.get("category"))
+      ?.category ?? categories[0];
+  function setFilter(category: string) {
+    const url = new URL(window.location.href);
+    const item = collections.find((c) => c.category === category);
+    if (item) url.searchParams.set("category", item.slug);
+    else url.searchParams.delete("category");
+    window.history.replaceState(null, "", url);
+  }
   const query = term.trim().toLowerCase();
   const matches = portfolio.projects.filter((project) => {
     const searchable = [

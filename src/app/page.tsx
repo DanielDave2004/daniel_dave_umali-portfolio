@@ -6,7 +6,7 @@ import { media } from "@/data/media";
 import { SiteHeader, SiteSidebar } from "@/components/inner-shell";
 
 import styles from "./featured.module.css";
-import { FeaturedProjects } from "@/components/project-directory";
+import { ProjectCollections } from "@/components/project-collections";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -204,7 +204,7 @@ export default function OverviewPage() {
           >
             <Heading
               kicker="02 / SELECTED WORK"
-              title="Featured Projects"
+              title="Project Collections"
               right={
                 <Link
                   className={`button button-outline ${styles.viewAll}`}
@@ -218,7 +218,7 @@ export default function OverviewPage() {
                 </Link>
               }
             />
-            <FeaturedProjects />
+            <ProjectCollections />
           </section>
 
           <section className="content-panel panel" id="skills">

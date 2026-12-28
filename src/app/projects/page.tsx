@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { InnerShell } from "@/components/inner-shell";
 import { ProjectDirectory } from "@/components/project-directory";
 export const metadata = {
@@ -13,7 +14,9 @@ export default function ProjectsPage() {
       eyebrow="SELECTED WORK"
       description="Explore my web applications, Android apps and academic work."
     >
-      <ProjectDirectory />
+      <Suspense fallback={<p role="status">Loading projects…</p>}>
+        <ProjectDirectory />
+      </Suspense>
     </InnerShell>
   );
 }
